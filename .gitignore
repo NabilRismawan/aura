@@ -1,0 +1,39 @@
+# ==========================================
+# AURA (Adaptive User-Voted Room Atmosphere)
+# SIC Batch 8 - Stage 3
+# ==========================================
+
+# Kredensial & Rahasia (WAJIB DIABAIKAN)
+secrets.h
+**/secrets.h
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+.env
+*.env
+!*.example
+!**/*.example
+
+# Python & Virtual Environment
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.Python
+
+# Jupyter Notebook Checkpoints
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Build Artifacts Arduino / ESP32 / PlatformIO
+build/
+.pio/
+*.bin
+*.elf
+*.map
+
+# File Sistem Operasi & Editor
+.DS_Store
+Thumbs.db
+.vscode/settings.json
