@@ -1,0 +1,8 @@
+# Daftar voter untuk aplikasi vote M2: satu nama per baris.
+# Baris yang diawali '#' diabaikan. Pakai nama panggilan supaya pendek di HP
+# dan nama lengkap tidak ikut masuk data mentah di repo publik.
+# Tim PAA (ITB). Teman sekelas yang ikut vote bisa ditambahkan di bawah.
+Faiz
+Nabil
+Alfin
+Rafi
