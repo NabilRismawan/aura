@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 890" width="1240" height="890" font-family="Segoe UI, Arial, sans-serif">
+  <title>Skematik rangkaian AURA M1 - ESP32 DevKit V1, DHT11, 3 LED, relay kipas</title>
+  <defs>
+    <g id="gnd" stroke="#222222" stroke-width="2" stroke-linecap="round">
+      <line x1="-12" y1="0" x2="12" y2="0"/>
+      <line x1="-8" y1="5" x2="8" y2="5"/>
+      <line x1="-4" y1="10" x2="4" y2="10"/>
+    </g>
+  </defs>
+
+  <rect x="0" y="0" width="1240" height="890" fill="#ffffff"/>
+
+  <!-- Judul -->
+  <text x="40" y="42" font-size="22" font-weight="700" fill="#111">Skematik Rangkaian AURA (M1): ESP32 DevKit V1</text>
+  <text x="40" y="68" font-size="13" fill="#555">Uji hardware: DHT11, 3 LED, relay kipas. Jalur ESP32-CAM (biru putus-putus) baru dipasang di M7.</text>
+
+  <!-- ===================== KABEL ===================== -->
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <!-- LED: GPIO -> resistor -> LED -> GND -->
+    <path d="M740 294 H800 M850 294 H880" stroke="#b8860b"/>
+    <path d="M740 330 H800 M850 330 H880" stroke="#b8860b"/>
+    <path d="M740 366 H800 M850 366 H880" stroke="#b8860b"/>
+    <path d="M898 294 H950 M898 330 H950 M898 366 H950 M950 294 V386" stroke="#222222"/>
+
+    <!-- UART ke ESP32-CAM (M7) -->
+    <path d="M740 438 H1040" stroke="#1d70b8" stroke-dasharray="8 6"/>
+    <path d="M740 474 H1040" stroke="#1d70b8" stroke-dasharray="8 6"/>
+    <path d="M1125 502 V520" stroke="#222222"/>
+
+    <!-- DHT11 -->
+    <path d="M740 510 H920" stroke="#b8860b"/>
+    <path d="M920 540 H890" stroke="#d62828"/>
+    <path d="M920 570 H900 V588" stroke="#222222"/>
+
+    <!-- Daya ESP32 sisi kanan -->
+    <path d="M740 618 H775 V632" stroke="#222222"/>
+    <path d="M740 654 H790" stroke="#d62828"/>
+
+    <!-- Relay: sinyal, GND, VCC 5V -->
+    <path d="M400 438 H520" stroke="#b8860b"/>
+    <path d="M400 520 H470 V618 H520" stroke="#222222"/>
+    <path d="M400 550 H450 V654 H520" stroke="#f77f00"/>
+    <path d="M400 480 H416" stroke="#999999" stroke-width="2"/>
+
+    <!-- Rangkaian kipas (suplai terpisah) -->
+    <path d="M170 230 H190 V420 H210" stroke="#7b2cbf"/>
+    <path d="M170 640 H180 V460 H210" stroke="#7b2cbf"/>
+    <path d="M50 290 V600" stroke="#555555"/>
+  </g>
+
+  <!-- Titik sambungan -->
+  <circle cx="950" cy="330" r="4" fill="#222222"/>
+  <circle cx="950" cy="366" r="4" fill="#222222"/>
+
+  <!-- Simbol ground -->
+  <use href="#gnd" x="950" y="386"/>
+  <use href="#gnd" x="1125" y="520"/>
+  <use href="#gnd" x="900" y="588"/>
+  <use href="#gnd" x="775" y="632"/>
+
+  <!-- ===================== LED ===================== -->
+  <g font-size="10" fill="#333" text-anchor="middle">
+    <rect x="800" y="287" width="50" height="14" fill="#fff" stroke="#333" stroke-width="2"/>
+    <text x="825" y="281">220 Ω</text>
+    <rect x="800" y="323" width="50" height="14" fill="#fff" stroke="#333" stroke-width="2"/>
+    <text x="825" y="317">220 Ω</text>
+    <rect x="800" y="359" width="50" height="14" fill="#fff" stroke="#333" stroke-width="2"/>
+    <text x="825" y="353">220 Ω</text>
+  </g>
+  <g stroke="#333" stroke-width="2">
+    <polygon points="880,285 880,303 898,294" fill="#e63946"/>
+    <line x1="898" y1="285" x2="898" y2="303" stroke-width="2.5"/>
+    <polygon points="880,321 880,339 898,330" fill="#f4c20d"/>
+    <line x1="898" y1="321" x2="898" y2="339" stroke-width="2.5"/>
+    <polygon points="880,357 880,375 898,366" fill="#2a9d3a"/>
+    <line x1="898" y1="357" x2="898" y2="375" stroke-width="2.5"/>
+  </g>
+  <g font-size="12" fill="#222">
+    <text x="968" y="298"><tspan font-weight="700" fill="#c1121f">LED Merah</tspan> → PANAS</text>
+    <text x="968" y="334"><tspan font-weight="700" fill="#b08900">LED Kuning</tspan> → LEMBAP</text>
+    <text x="968" y="370"><tspan font-weight="700" fill="#1f7a2e">LED Hijau</tspan> → NYAMAN</text>
+  </g>
+
+  <!-- ===================== ESP32-CAM (M7) ===================== -->
+  <rect x="1040" y="410" width="170" height="92" rx="6" fill="#eef4fb" stroke="#1d70b8" stroke-width="2" stroke-dasharray="6 4"/>
+  <g font-size="11" fill="#1d70b8">
+    <text x="890" y="431" text-anchor="middle">GPIO17 (TX2) → RX ESP32-CAM</text>
+    <text x="890" y="467" text-anchor="middle">GPIO16 (RX2) ← TX ESP32-CAM</text>
+    <text x="1048" y="442" font-weight="700">RX*</text>
+    <text x="1048" y="478" font-weight="700">TX*</text>
+  </g>
+  <g text-anchor="middle" fill="#1d3557">
+    <text x="1140" y="432" font-size="13" font-weight="700">ESP32-CAM</text>
+    <text x="1140" y="450" font-size="11">AI-Thinker</text>
+    <text x="1140" y="468" font-size="11">dipasang di M7</text>
+    <text x="1140" y="486" font-size="11">5V suplai sendiri</text>
+  </g>
+  <text x="1133" y="515" font-size="10" fill="#222">GND</text>
+
+  <!-- ===================== DHT11 ===================== -->
+  <rect x="920" y="494" width="130" height="100" rx="6" fill="#dbeafe" stroke="#1e40af" stroke-width="2"/>
+  <g font-size="10" font-weight="700" fill="#1e3a8a">
+    <text x="928" y="514">DATA</text>
+    <text x="928" y="544">+</text>
+    <text x="928" y="574">−</text>
+  </g>
+  <g text-anchor="middle" fill="#1e3a8a">
+    <text x="1000" y="530" font-size="14" font-weight="700">DHT11</text>
+    <text x="1000" y="548" font-size="11">modul 3-pin</text>
+    <text x="1000" y="566" font-size="10">(pull-up di modul)</text>
+  </g>
+  <text x="830" y="503" font-size="11" fill="#8a6500" text-anchor="middle">GPIO4 → DATA</text>
+  <rect x="842" y="531" width="48" height="18" rx="4" fill="#fff" stroke="#d62828" stroke-width="2"/>
+  <text x="866" y="544" font-size="11" font-weight="700" fill="#d62828" text-anchor="middle">3V3</text>
+
+  <!-- Daya ESP32 sisi kanan -->
+  <rect x="790" y="645" width="48" height="18" rx="4" fill="#fff" stroke="#d62828" stroke-width="2"/>
+  <text x="814" y="658" font-size="11" font-weight="700" fill="#d62828" text-anchor="middle">3V3</text>
+
+  <!-- ===================== RELAY ===================== -->
+  <text x="305" y="380" font-size="13" font-weight="700" fill="#111" text-anchor="middle">Modul Relay (pakai CH1)</text>
+  <rect x="210" y="390" width="190" height="180" rx="6" fill="#e0f2e9" stroke="#1b7f4b" stroke-width="2"/>
+  <g font-size="11" fill="#14532d">
+    <text x="218" y="424" font-weight="700">COM</text>
+    <text x="218" y="464" font-weight="700">NO</text>
+    <text x="218" y="504" fill="#888">NC</text>
+    <text x="392" y="442" font-weight="700" text-anchor="end">IN1</text>
+    <text x="392" y="484" fill="#888" text-anchor="end">IN2</text>
+    <text x="392" y="524" font-weight="700" text-anchor="end">GND</text>
+    <text x="392" y="554" font-weight="700" text-anchor="end">VCC</text>
+  </g>
+  <g text-anchor="middle" fill="#14532d">
+    <text x="305" y="462" font-size="14" font-weight="700">RELAY</text>
+    <text x="305" y="482" font-size="11">5V · active-LOW</text>
+    <text x="305" y="500" font-size="10" fill="#666">CH2 tidak dipakai</text>
+  </g>
+  <text x="460" y="431" font-size="11" fill="#8a6500" text-anchor="middle">GPIO26 → IN1</text>
+  <text x="422" y="484" font-size="10" fill="#888">× tidak dipakai</text>
+  <text x="495" y="612" font-size="11" fill="#222" text-anchor="middle">GND</text>
+  <text x="485" y="648" font-size="11" fill="#c25e00" text-anchor="middle">5V</text>
+
+  <!-- ===================== KIPAS & SUPLAI ===================== -->
+  <rect x="30" y="180" width="140" height="110" rx="6" fill="#f3e8ff" stroke="#7b2cbf" stroke-width="2"/>
+  <g text-anchor="middle" fill="#4a1d7a">
+    <text x="100" y="210" font-size="13" font-weight="700">Suplai kipas</text>
+    <text x="100" y="228" font-size="11">DC terpisah</text>
+    <text x="100" y="248" font-size="10">(adaptor 12V / USB 5V,</text>
+    <text x="100" y="262" font-size="10">sesuai tegangan kipas)</text>
+  </g>
+  <text x="162" y="234" font-size="13" font-weight="700" fill="#7b2cbf" text-anchor="end">+</text>
+  <text x="58" y="284" font-size="13" font-weight="700" fill="#555">−</text>
+
+  <text x="100" y="592" font-size="13" font-weight="700" fill="#111" text-anchor="middle">Kipas DC</text>
+  <rect x="30" y="600" width="140" height="100" rx="6" fill="#f3e8ff" stroke="#7b2cbf" stroke-width="2"/>
+  <circle cx="100" cy="650" r="22" fill="#fff" stroke="#333" stroke-width="2"/>
+  <text x="100" y="656" font-size="16" font-weight="700" fill="#333" text-anchor="middle">M</text>
+  <text x="162" y="644" font-size="13" font-weight="700" fill="#7b2cbf" text-anchor="end">+</text>
+  <text x="58" y="616" font-size="13" font-weight="700" fill="#555">−</text>
+
+  <g font-size="11" text-anchor="middle">
+    <text x="118" y="380" fill="#7b2cbf">Kipas ON saat relay</text>
+    <text x="118" y="396" fill="#7b2cbf">menutup COM–NO</text>
+    <text x="112" y="520" fill="#b00020" font-weight="700">Jangan ambil daya</text>
+    <text x="112" y="536" fill="#b00020" font-weight="700">kipas dari ESP32</text>
+  </g>
+
+  <!-- ===================== ESP32 DEVKIT V1 ===================== -->
+  <rect x="520" y="105" width="220" height="590" rx="10" fill="#1e2b45"/>
+  <rect x="600" y="690" width="60" height="18" rx="3" fill="#9aa3b2"/>
+  <text x="630" y="703" font-size="10" fill="#1e2b45" text-anchor="middle" font-weight="700">USB</text>
+  <text x="630" y="128" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">ESP32 DevKit V1</text>
+  <text x="630" y="680" font-size="10" fill="#9fb0d0" text-anchor="middle">30 pin · WROOM-32</text>
+
+  <!-- Pin kiri -->
+  <g fill="#6b7a99" stroke="#1e2b45" stroke-width="1.5">
+    <circle cx="520" cy="150" r="5"/><circle cx="520" cy="186" r="5"/><circle cx="520" cy="222" r="5"/>
+    <circle cx="520" cy="258" r="5"/><circle cx="520" cy="294" r="5"/><circle cx="520" cy="330" r="5"/>
+    <circle cx="520" cy="366" r="5"/><circle cx="520" cy="402" r="5"/><circle cx="520" cy="474" r="5"/>
+    <circle cx="520" cy="510" r="5"/><circle cx="520" cy="546" r="5"/><circle cx="520" cy="582" r="5"/>
+  </g>
+  <circle cx="520" cy="438" r="6" fill="#b8860b" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="520" cy="618" r="6" fill="#222222" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="520" cy="654" r="6" fill="#f77f00" stroke="#fff" stroke-width="1.5"/>
+  <g font-size="11" fill="#9fb0d0">
+    <text x="532" y="154">EN</text><text x="532" y="190">VP</text><text x="532" y="226">VN</text>
+    <text x="532" y="262">D34</text><text x="532" y="298">D35</text><text x="532" y="334">D32</text>
+    <text x="532" y="370">D33</text><text x="532" y="406">D25</text><text x="532" y="478">D27</text>
+    <text x="532" y="514">D14</text><text x="532" y="550">D12</text><text x="532" y="586">D13</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#fff">
+    <text x="532" y="442">D26 (GPIO26)</text>
+    <text x="532" y="622">GND</text>
+    <text x="532" y="658">VIN (5V)</text>
+  </g>
+
+  <!-- Pin kanan -->
+  <g fill="#6b7a99" stroke="#1e2b45" stroke-width="1.5">
+    <circle cx="740" cy="150" r="5"/><circle cx="740" cy="186" r="5"/><circle cx="740" cy="222" r="5"/>
+    <circle cx="740" cy="258" r="5"/><circle cx="740" cy="402" r="5"/><circle cx="740" cy="546" r="5"/>
+    <circle cx="740" cy="582" r="5"/>
+  </g>
+  <circle cx="740" cy="294" r="6" fill="#b8860b" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="740" cy="330" r="6" fill="#b8860b" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="740" cy="366" r="6" fill="#b8860b" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="740" cy="438" r="6" fill="#1d70b8" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="740" cy="474" r="6" fill="#1d70b8" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="740" cy="510" r="6" fill="#b8860b" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="740" cy="618" r="6" fill="#222222" stroke="#fff" stroke-width="1.5"/>
+  <circle cx="740" cy="654" r="6" fill="#d62828" stroke="#fff" stroke-width="1.5"/>
+  <g font-size="11" fill="#9fb0d0" text-anchor="end">
+    <text x="728" y="154">D23</text><text x="728" y="190">D22</text><text x="728" y="226">TX0</text>
+    <text x="728" y="262">RX0</text><text x="728" y="406">D5</text><text x="728" y="550">D2</text>
+    <text x="728" y="586">D15</text>
+  </g>
+  <g font-size="12" font-weight="700" fill="#fff" text-anchor="end">
+    <text x="728" y="298">D21 (GPIO21)</text>
+    <text x="728" y="334">D19 (GPIO19)</text>
+    <text x="728" y="370">D18 (GPIO18)</text>
+    <text x="728" y="442">TX2 (GPIO17)</text>
+    <text x="728" y="478">RX2 (GPIO16)</text>
+    <text x="728" y="514">D4 (GPIO4)</text>
+    <text x="728" y="622">GND</text>
+    <text x="728" y="658">3V3</text>
+  </g>
+
+  <!-- ===================== LEGENDA ===================== -->
+  <rect x="30" y="725" width="1180" height="145" rx="8" fill="#f8f9fb" stroke="#dddddd"/>
+  <g stroke-width="4" stroke-linecap="round">
+    <line x1="50" y1="750" x2="74" y2="750" stroke="#d62828"/>
+    <line x1="160" y1="750" x2="184" y2="750" stroke="#f77f00"/>
+    <line x1="300" y1="750" x2="324" y2="750" stroke="#222222"/>
+    <line x1="400" y1="750" x2="424" y2="750" stroke="#b8860b"/>
+    <line x1="560" y1="750" x2="584" y2="750" stroke="#1d70b8" stroke-dasharray="6 4"/>
+    <line x1="820" y1="750" x2="844" y2="750" stroke="#7b2cbf"/>
+  </g>
+  <g font-size="12" fill="#222">
+    <text x="82" y="754">3V3</text>
+    <text x="192" y="754">5V (VIN)</text>
+    <text x="332" y="754">GND</text>
+    <text x="432" y="754">Sinyal GPIO</text>
+    <text x="592" y="754">UART ke ESP32-CAM (M7)</text>
+    <text x="852" y="754">Rangkaian kipas (suplai terpisah)</text>
+  </g>
+  <use href="#gnd" x="62" y="772"/>
+  <g font-size="12" fill="#333">
+    <text x="82" y="783">dan label 3V3 yang sama berarti tersambung ke rail breadboard yang sama. Semua GND logika (ESP32, DHT11, relay, ESP32-CAM) disatukan.</text>
+    <text x="50" y="808">LED: kaki panjang (anoda) ke arah resistor/GPIO, kaki pendek (katoda) ke GND. Resistor 220–330 Ω.</text>
+    <text x="50" y="832">Urutan pin mengikuti ESP32 DevKit V1 30-pin. Jika board kamu berbeda, ikuti label GPIO yang tercetak di board, bukan posisi pin.</text>
+    <text x="50" y="856">Relay diasumsikan modul 5V active-LOW; kipas DC disambung lewat COM–NO.  * Pin UART di sisi ESP32-CAM ditentukan di M7.</text>
+  </g>
+</svg>
