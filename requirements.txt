@@ -1,0 +1,11 @@
+# Paket Python proyek AURA
+# Pasang di virtual environment:  py -3.12 -m venv .venv
+#                                  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# M2: logger Serial, aplikasi vote, script penggabung
+pandas>=2.2
+pyserial>=3.5
+streamlit>=1.40
+
+# Paket untuk M3 dan seterusnya (scikit-learn, matplotlib, joblib, paho-mqtt)
+# ditambahkan di milestone masing-masing.
