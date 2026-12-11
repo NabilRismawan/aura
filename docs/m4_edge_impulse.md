@@ -228,6 +228,23 @@ Hasil 2026-12-11 (model akhir):
 - Library dipasang di `Documents\Arduino\libraries\AURA_inferencing` (sama seperti *Add .ZIP Library*). Anggota tim lain mengunduh `.zip` yang sama dari *Deployment* di Studio.
 - Compile `esp32_comfort` dengan library asli **berhasil** (ESP32 Dev Module, core esp32 3.3.13, partisi bawaan *Default 4MB with spiffs*). `secrets.h` yang dipakai hanya berisi placeholder. Flash **1.106.358 dari 1.310.720 byte (84 %)**, RAM global 78.076 byte (23 %). Partisi tidak perlu diganti. Compile pertama memakan waktu lama karena library berisi ±875 file sumber.
 
+### Uji static buffer (2026-12-11 16:04)
+
+Tujuannya membuktikan bahwa library di ESP32 menghasilkan prediksi yang sama dengan Studio.
+
+- Sketch [`firmware/m4_static_buffer`](../firmware/m4_static_buffer/m4_static_buffer.ino) menjalankan `run_classifier` pada ke-173 baris data tim. Baris-baris ini adalah set Test model akhir, urutannya sama dengan sampel `testing_00001`–`testing_00173` di Studio, dan nilainya diambil dari `data/labeled/dataset.csv` dengan presisi yang sama (2 desimal). Sketch tidak memakai WiFi, sensor, atau `secrets.h`, dan relay dipastikan OFF.
+- Pembanding: hasil *Classify all* (float32) dari Studio, diambil lewat API.
+- Hasil di ESP32 Dev Module (core 3.3.13):
+
+| Ukuran | Hasil |
+| :--- | :--- |
+| Kelas teratas sama dengan Studio | **173 / 173** |
+| Selisih skor kelas terbesar | 0,00001 (pembulatan 5 desimal) |
+| Selisih skor anomali terbesar | 0,00001 |
+| Waktu `run_classifier` | min 398 µs, rata-rata 410 µs, maks 732 µs |
+
+Log Serial: [`log_uji/m4_static_buffer_2026-12-11/serial_esp32_1604.txt`](log_uji/m4_static_buffer_2026-12-11/serial_esp32_1604.txt). Setelah uji, firmware `esp32_comfort` diunggah kembali.
+
 ## Batasan perangkat keras
 
 - Dengan library asli, firmware M5 memakai 84 % flash (sebelumnya ±82 % dengan library tiruan). Jika nanti fitur tambahan membuat flash penuh: *Tools → Partition Scheme → Huge APP (3MB No OTA)*.
@@ -242,3 +259,4 @@ Hasil 2026-12-11 (model akhir):
 - [x] Model v1 diuji (ambang 0): akurasi 56,80 %, macro-F1 ≈ 0,50, setara M3; di data AURA saja akurasi 65,9 %, macro-F1 0,644. Disimpan sebagai versi v1.
 - [x] Model akhir: Training 12.324 (100 % ASHRAE), Test 173 (AURA), dilatih sekali dengan pengaturan sama; di data AURA akurasi 82,66 %, macro-F1 0,829
 - [x] Library Arduino `.zip` diunduh, header-nya `AURA_inferencing.h`, dan firmware M5 lolos compile (flash 84 %)
+- [x] Uji static buffer di ESP32: 173/173 kelas sama dengan Studio, selisih skor ≤ 0,00001 (2026-12-11)
