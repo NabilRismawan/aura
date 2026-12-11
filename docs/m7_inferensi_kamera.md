@@ -75,7 +75,7 @@ Pengaturannya sama dengan v1, kecuali 60 *training cycles* (dicek lewat API: `tr
   - float32: inferensi ±2.664 ms, RAM 227 KB, flash 873 KB.
   - int8: 963 ms, 85 KB, 287 KB.
 
-  Dengan float32, ESP32-CAM menghasilkan satu baris `OCC` kira-kira tiap 3 detik, bukan tiap detik. Tetap aman, karena batas timeout di M5 15 detik.
+  Dari perkiraan ini, ESP32-CAM diharapkan mengirim satu baris `OCC` kira-kira tiap 3 detik. Di perangkat ternyata tiap ±6 detik (hasil uji meja di bagian 4). Tetap aman, karena jeda antarbaris masih di bawah batas timeout M5 (15 detik).
 - **Arti hasil ini.** Model mengenali orang di kondisi lampu mati yang tidak pernah dilihatnya, dan tidak pernah salah menebak ruangan kosong sebagai ADA_ORANG, jadi kipas tidak akan menyala tanpa orang. Ada tiga batasan:
   - Semua foto ADA_ORANG berisi satu orang yang sama.
   - Data Testing hanya satu sesi (80 foto berurutan).
@@ -93,17 +93,55 @@ Pengaturan kamera di firmware (`UKURAN_FOTO`, `KUALITAS_JPEG`, `AE_LEVEL`, `GAIN
 
 ## 4. Uji di meja (ESP32-CAM masih di board MB)
 
-Buka Serial Monitor **115200**. Setiap inferensi selesai (dengan model v2 float32 kira-kira tiap 3 detik), muncul baris seperti:
+Buka Serial Monitor **115200**. Setiap inferensi selesai (dengan model v2 float32 kira-kira tiap 6 detik), muncul baris seperti:
 
 ```
-# [12] ADA_ORANG 0.91 KOSONG 0.09 -> ADA_ORANG | dsp 4 ms, nn 180 ms
+# [12] ADA_ORANG 0.91 KOSONG 0.09 -> ADA_ORANG | dsp 16 ms, nn 5640 ms
 OCC,ADA_ORANG,0.91
 ```
 
-1. **Urutan warna:** ketik `W` lalu Enter sambil memegang benda berwarna merah di tengah pandangan kamera. Nilai **R harus paling besar**. Jika yang terbesar B, ubah `TUKAR_BGR` menjadi `false` lalu upload ulang. Jika impulse memakai Grayscale, urutan yang salah hanya sedikit menggeser kecerahan, tapi tetap sebaiknya dibetulkan.
-2. **Kosong → ada:** dari ruangan kosong, masuk ke pandangan kamera. `ADA_ORANG` seharusnya berlaku setelah 2 frame yakin (±2 detik). LED merah kecil di belakang board menyala.
+1. **Urutan warna:** ketik `W` lalu Enter saat ruangan **kosong dan rapi**, lalu bandingkan dengan warna tengah foto `KOSONG` dataset. Di kelima sesi dataset, kanal **B selalu paling rendah** (B − R = −4 s.d. −10). Jika di perangkat B lebih tinggi dari R, balik nilai `TUKAR_BGR` lalu upload ulang. Cara lama dengan benda merah tidak berhasil di uji 2026-12-11 (lihat hasil di bawah). Karena impulse memakai Grayscale, urutan yang salah hanya menggeser kecerahan ±1–2 dari 255, tapi tetap sebaiknya dibetulkan.
+2. **Kosong → ada:** dari ruangan kosong, masuk ke pandangan kamera. `ADA_ORANG` seharusnya berlaku setelah 2 frame yakin (±6–12 detik). LED merah kecil di belakang board menyala.
 3. **Ada → kosong:** keluar dari pandangan kamera. `KOSONG` baru berlaku setelah 3 frame yakin **dan** 15 detik sejak frame `ADA_ORANG` terakhir (`TAHAN_ADA_MS`), supaya kipas tidak mati hanya karena satu frame salah.
 4. Saat ragu (kedua peluang di bawah 0,6), status lama dipertahankan. Sebelum ada keputusan pertama, firmware tidak mengirim `OCC` sama sekali, jadi ESP32 utama tetap memakai PIR.
+
+### Hasil uji meja (2026-12-11, ESP32-CAM di board MB, COM9)
+
+Log Serial lengkap ada di [`log_uji/m7_kamera_2026-12-11/`](log_uji/m7_kamera_2026-12-11/). Kamera tidak menyimpan gambar, jadi bukti uji ini hanya berupa log teks.
+
+**Dua bug yang ditemukan dan diperbaiki:**
+
+1. **Crash di inferensi pertama** (log 1). ESP32-CAM reboot terus dengan pesan `assert failed: block_trim_free`. Dari backtrace (didekode dengan `addr2line`), crash terjadi di dalam `run_classifier`. Penyebabnya, mode resize *fit shortest* milik Edge Impulse lebih dulu memotong frame 320×240 menjadi 240×240×3 (±173 KB) **ke buffer tujuan**, baru memperkecilnya ke 96×96. Buffer itu hanya disiapkan seukuran 96×96×3, jadi meluap ±145 KB dan merusak heap. Perbaikan: buffer dibuat seukuran frame penuh (`UKURAN_MODEL = UKURAN_RGB`, di PSRAM).
+2. **±33 baris `ERR: Failed to allocate persistent buffer` per inferensi** (log 2). Model ini butuh sekitar 50 buffer tambahan, sedangkan batas bawaan library hanya 10 (`EI_MAX_OVERFLOW_BUFFER_COUNT`). Inferensi tetap menghasilkan angka, tapi tidak bisa dipastikan benar. Perbaikan: file [`build_opt.h`](../firmware/cam_occupancy/build_opt.h) di folder sketch berisi `-DEI_MAX_OVERFLOW_BUFFER_COUNT=64`. Core ESP32 meneruskan isi file ini ke semua file yang di-compile, termasuk library. Setelah file ini diubah, seluruh library di-compile ulang (±30–40 menit).
+
+**Ukuran firmware akhir:** 1.277.834 B (40 % dari 3 MB), RAM global 42.644 B (13 %).
+
+**Waktu inferensi** (88 inferensi setelah kedua perbaikan): `nn` 5.635–5.642 ms (rata-rata 5.640 ms), `dsp` 16 ms, satu frame tiap ±6 detik. Sebelum perbaikan kedua, `nn` 5.983–6.022 ms. Perkiraan Studio untuk ESP-EYE (float32) 2.664 ms, jadi di perangkat ±2,1× lebih lambat. Penyebab selisihnya belum diselidiki. Akibatnya inferensi tidak bisa tiap 3 detik seperti saran milestone, karena satu inferensi saja sudah ±5,6 detik. Versi int8 lebih cepat, tapi akurasinya hanya 70 % (lihat bagian 2).
+
+**Urutan warna** (perintah `W`, rata-rata RGB sepertiga tengah gambar):
+
+| Uji | Hasil | Arti |
+| :--- | :--- | :--- |
+| Benda merah, 3 kali (12 pembacaan, `TUKAR_BGR=true`) | R 124–145, G 129–153, B 143–167 | Tidak ada kanal merah yang menonjol. Bendanya kemungkinan tidak menutupi sepertiga tengah gambar. Tidak bisa dipakai. |
+| Ruangan kosong, `TUKAR_BGR=true` (log 4) | R 134–135, G 143–144, B 141 | B > R, berlawanan dengan dataset |
+| Ruangan kosong, `TUKAR_BGR=false` (log 5) | R 139–140, G 139–140, B 134–136 | B paling rendah, cocok dengan dataset |
+| Foto `KOSONG` dataset (5 sesi, didekode di laptop) | R 122–147, G 123–151, B 118–141 | B selalu paling rendah |
+
+Kesimpulan: di core esp32 3.3.13, `fmt2rgb888_bounded` sudah mengeluarkan urutan R,G,B, jadi `TUKAR_BGR` diubah menjadi **`false`**. Contoh resmi Edge Impulse masih menukar urutan ini, mungkin karena ditulis untuk versi library kamera yang lebih lama.
+
+**Keluar dan masuk** (penguji duduk di depan kamera, waktu menurut stopwatch penguji):
+
+| Uji | Kejadian | Hasil |
+| :--- | :--- | :--- |
+| 1 (15:50, log 6) | Keluar ±1:00, masuk lagi ±2:10 | **Gagal.** Setelah keluar, satu frame memberi KOSONG 0,77, tapi 10 frame berikutnya memberi ADA_ORANG 0,54–0,71. Enam di antaranya ≥ 0,6, sehingga hitungan 15 detik terus diulang dan status tidak pernah menjadi KOSONG. Menurut penguji, ada yang berubah di pandangan kamera setelah ia keluar (rinciannya tidak dicatat). Sebelum uji (15:43–15:49), ruangan yang sama dalam keadaan rapi dibaca KOSONG 0,62–0,98. |
+| 2 (15:56, log 7), ruangan dikembalikan seperti semula | Keluar ±0:10 | KOSONG berlaku di frame ketiga setelah keluar, **±17–23 detik** setelah keluar (17 detik setelah frame ADA terakhir). |
+| | ±0:56–1:02 | Dua frame ADA_ORANG (0,60 dibulatkan, di bawah ambang, lalu 0,77). Status tetap KOSONG, karena syaratnya 2 frame ADA berturut-turut di atas ambang. Penyebab lonjakan tidak diketahui. |
+| | Masuk lagi ±1:50 | ADA_ORANG berlaku di frame kedua, **±6–12 detik** setelah masuk. |
+| | Keluar lagi ±2:05 (dikonfirmasi penguji), sampai akhir 3:00 | KOSONG 0,83–0,89. Status `KOSONG` sejak ±2:24, ±18 detik setelah frame ADA terakhir. |
+
+Selama kedua uji tidak ada error. Semua 72 baris `OCC` terkirim dengan format benar.
+
+**Keterbatasan:** foto `KOSONG` di dataset hanya berisi ruangan dalam keadaan rapi. Jika setelah orang keluar ada yang berubah (misalnya kursi bergeser atau barang tertinggal), model bisa terus memberi ADA_ORANG lemah (0,5–0,7), dan kipas tidak mati. Perbaikan yang disarankan: tambah foto `KOSONG` dengan kursi di berbagai posisi dan barang tertinggal, lalu latih ulang dengan aturan pembagian data yang sama. Jangan menaikkan ambang berdasarkan satu uji ini saja.
 
 ## 5. Wiring ke ESP32 utama
 
@@ -124,5 +162,5 @@ Untuk upload ulang, pasang kembali ESP32-CAM ke board MB.
 - [x] Firmware `cam_occupancy` ditulis (2026-12-11). Cek compile untuk board `esp32:esp32:esp32cam` (core 3.3.13) berhasil tanpa warning dari sketch: 417.354 B program (13 % dari 3 MB) dan 40.292 B RAM global (12 %). Cek ini memakai library M4 sebagai pengganti, dengan dua `#error` pengecekan model kamera dihapus di salinan uji. Jadi yang terbukti hanya pemakaian API kamera dan SDK Edge Impulse; ukuran program, waktu inferensi, dan pemakaian memori model asli belum diketahui. Belum diunggah ke ESP32-CAM.
 - [ ] Dataset mencapai target (bagian 1).
 - [x] Model dilatih dan dievaluasi (2026-12-11): v1 underfit dan tidak diuji. v2 float32 akurasinya 97,5 % pada sesi Testing `cam05_siang`, int8 70 %. Dipakai float32.
-- [ ] Library diunduh, firmware di-compile dengan model asli, diunggah, dan uji meja.
+- [x] Library diunduh, firmware di-compile dengan model asli, diunggah, dan uji meja (2026-12-11): dua bug memori diperbaiki, `TUKAR_BGR` diubah menjadi `false`, inferensi ±5,6 detik. Uji keluar/masuk lolos dengan ruangan rapi, gagal saat ruangan berubah (lihat bagian 4).
 - [ ] Wiring ke ESP32 utama dan uji terpadu (sumber `camera`, kipas mengikuti okupansi kamera).
