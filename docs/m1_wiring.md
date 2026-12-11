@@ -3,8 +3,8 @@
 Dokumen ini adalah hasil M1: pin map tetap, tabel wiring, checklist keselamatan relay & kipas, tips foto wiring, dan langkah uji sketch [`firmware/hw_test/hw_test.ino`](../firmware/hw_test/hw_test.ino). Pin map ini dipakai tanpa perubahan di M2, M5, dan M7.
 
 **Data hardware yang masih perlu dipastikan tim:**
-- [x] Modul relay: *active-LOW* terkonfirmasi saat uji 2026-12-09 (klik ON saat GPIO26 LOW, lepas saat HIGH 3.3V). Jumlah channel dan tegangan modul: [ISI].
-- [ ] Kipas: tegangan dan sumber dayanya (disarankan kipas DC 5V/12V, lihat bagian keselamatan).
+- [x] Modul relay: *active-LOW* terkonfirmasi saat uji 2026-12-09 (klik ON saat GPIO26 LOW, lepas saat HIGH 3.3V). Modul "2 Relay Module" 2-channel, relay JQC3F-05VDC-C 5V, kontak 10A 250VAC / 10A 30VDC.
+- [x] Kipas: NMB 3108KL-04W-B40, **12V DC 0,23A** (merah +, hitam −), daya dari adaptor 12V lewat DC jack female terminal sekrup (dipasang 2026-12-10).
 
 **Skematik:** [`docs/figures/m1_skematik.svg`](figures/m1_skematik.svg) (buka di browser, bisa di-zoom).
 
@@ -51,10 +51,12 @@ Belum perlu untuk M1 (baru di M7): ESP32-CAM AI-Thinker, programmer ESP32-CAM-MB
 | DATA DHT11 | `GPIO4` | Pin I/O biasa, bukan pin flash atau strapping, tidak punya fungsi saat boot. |
 | LED Hijau (`NYAMAN`) | `GPIO18` | Output digital bebas, tidak memengaruhi mode boot. |
 | LED Kuning (`LEMBAP`) | `GPIO19` | Output digital bebas, berdampingan dengan GPIO18 sehingga kabel rapi. |
-| LED Merah (`PANAS`) | `GPIO21` | Output digital bebas. I2C tidak dipakai di proyek ini, jadi pin ini aman dipakai. |
+| LED Merah (`PANAS`) | `GPIO21` | Output digital bebas. GPIO21 adalah SDA bawaan I2C, jadi OLED (M5) dipindah ke GPIO32/33. |
 | Relay CH1 (`IN1`) → kipas | `GPIO26` | Bukan pin strapping, sehingga level pin saat reset tidak mengubah mode boot. Firmware menulis level OFF sebelum `pinMode(OUTPUT)` agar kipas tidak berkedip saat boot. |
 | UART2 RX ← TX ESP32-CAM | `GPIO16` | Pin bawaan UART2 di DevKit V1 (modul WROOM-32). Dipakai mulai M7. |
 | UART2 TX → RX ESP32-CAM | `GPIO17` | Pasangan UART2, opsional (cadangan untuk perintah ke CAM). |
+| OUT PIR HC-SR501 (M5, opsional) | `GPIO27` | Input digital biasa, bukan pin strapping. Firmware memakai pull-down internal agar kabel lepas tidak memicu gerakan palsu. |
+| OLED SDA / SCL (M5, opsional) | `GPIO32` / `GPIO33` | I2C bisa dipetakan ke pin mana pun di ESP32; pin bawaan (21/22) tidak dipakai karena GPIO21 sudah untuk LED merah. |
 
 **Pin yang sengaja dihindari:**
 - `GPIO6–11`: terhubung ke flash internal. Memakainya membuat ESP32 crash.
@@ -85,6 +87,29 @@ Belum perlu untuk M1 (baru di M7): ESP32-CAM AI-Thinker, programmer ESP32-CAM-MB
 | Kipas DC | `-` | `-` suplai kipas | |
 | ESP32-CAM (mulai M7) | Pin TX UART (ditentukan di M7) | `GPIO16` | Logika 3.3V, aman langsung tanpa level shifter. Pin di sisi ESP32-CAM dipilih di M7 agar tidak bentrok dengan kamera dan pin strapping. |
 | | `GND` | `GND` | Wajib disatukan agar UART terbaca. |
+| PIR HC-SR501 (M5, opsional) | `VCC` | `VIN` (5V) | Modul butuh 4,5–20 V. |
+| | `OUT` | `GPIO27` | Sinyal keluaran 3,3 V, aman langsung ke ESP32. |
+| | `GND` | `GND` | |
+| OLED 0.96" I2C (M5, opsional) | `VCC` | `3V3` | Modul SSD1306 128×64. |
+| | `GND` | `GND` | |
+| | `SDA` | `GPIO32` | |
+| | `SCL` | `GPIO33` | |
+
+**Pengaturan PIR HC-SR501:** jumper di posisi **H** (*repeat trigger*), potensiometer **Tx** (waktu tahan) diputar ke **minimum** (berlawanan arah jarum jam) karena firmware sendiri menahan status `ADA_ORANG` selama 60 detik sejak gerakan terakhir (`PIR_TAHAN_MS`, semula 3 menit), dan potensiometer **Sx** (sensitivitas) di tengah. Setelah dinyalakan, PIR butuh ±1 menit pemanasan; selama itu firmware menganggap ada orang. Letakkan PIR **minimal 10–20 cm dari antena ESP32** (ujung board berpola zig-zag) karena sinyal WiFi bisa memicu deteksi palsu. Arahkan ke area duduk mahasiswa, bukan ke pintu atau kipas.
+
+**OLED:** firmware mencari alamat `0x3C` lalu `0x3D`. Jika tidak ketemu, Serial menampilkan `[OLED] tidak terdeteksi` dan sistem tetap jalan tanpa layar.
+
+**Expansion board (HW-777):** jika ESP32 dipasang di expansion board, setiap GPIO punya baris 3 pin `S` / `V` / `G`. Hanya **S** (pin paling luar, terjauh dari ESP32) yang tersambung ke GPIO; `V` adalah daya (3,3 V atau 5 V, dipilih jumper kuning dekat tulisan "PWR LED") dan `G` adalah GND. Kabel sinyal di kolom `V`/`G` membuat pin terbaca mengambang di sketch uji. Di HC-SR501, **OUT selalu kaki tengah**; jangan mencolok tiga kabel PIR berurutan apa adanya ke satu baris S-V-G, karena VCC akan masuk ke S. Jangan menguji PIR tanpa GND: modul akan melayang dan pin sinyal ikut terbaca HIGH.
+
+**Hasil uji hardware (2026-12-10, sketch `firmware/hw_test_pir_oled`):**
+
+| Modul | Hasil | Status di firmware M5 |
+|---|---|---|
+| OLED SSD1306 (SDA `GPIO32`, SCL `GPIO33`) | Terdeteksi di `0x3C`, layar tampil | Dipakai (`PAKAI_OLED 1`) |
+| PIR HC-SR501 (modul lama) | OUT selalu HIGH, juga saat kubah ditutup, di `GPIO27` maupun `GPIO13`. Kemungkinan modul rusak (wiring belum bisa dipastikan) | Diganti |
+| PIR HC-SR501 (modul pengganti, uji 2026-12-11, `GPIO27`, VCC ke VIN 5V) | Tidak ada picu selama pemanasan 60 detik. Saat ada gerakan: 19 picu dalam ±3 menit, OUT HIGH 1,1 detik tiap picu (Tx minimum). Saat diam / kubah ditutup: OUT LOW tanpa picu selama 80 detik. Log Serial direkam lewat `arduino-cli monitor` | **Dipakai** (`PAKAI_PIR = true`) |
+
+Prosedur uji PIR (dipakai juga untuk modul pengganti): jalankan sketch uji, dan pastikan (setelah pemanasan 1 menit) layar berubah ke "diam" dalam ±5 detik saat kubah ditutup mug dan ke "GERAK!" saat tangan dilambaikan. Baru setelah itu `PAKAI_PIR` diubah menjadi `true`. Baris `[DIAG] PIR OUT ... LOW` saat boot itu normal: OUT PIR yang menyala memang LOW selama tidak ada gerakan.
 
 **Perhitungan resistor LED:** (3.3 V − ~2.0 V tegangan LED) / 220 Ω ≈ 6 mA per LED. Cukup terang dan jauh di bawah batas arus aman pin ESP32. Nilai 220–330 Ω sama-sama aman.
 
@@ -121,17 +146,19 @@ Rentang ukur DHT11 adalah 0–50 °C dan 20–90 % RH.
 - **NaN beruntun** setelah DHT11 dipasang: periksa kabel `DATA` di GPIO4, `VCC` ke 3V3, `GND`, dan pull-up (untuk sensor 4-pin). Satu NaN sesekali masih wajar untuk DHT11.
 - **Relay tidak mau OFF**: lihat catatan relay 5V + logika 3.3V di bagian 2. Kalau relay kebalikannya (ON saat log `OFF`), ubah `RELAY_ACTIVE_LOW` menjadi `false` di sketch.
 - **ESP32 reset sendiri saat kipas menyala**: kipas masih mengambil daya dari ESP32, atau suplainya terlalu lemah. Pisahkan suplai kipas.
+- **Relay klik tapi kipas diam** (dialami 2026-12-10): uji dulu kipas langsung ke adaptor. Jika kipas berputar, masalahnya di sisi relay. Kabel beban mungkin terpasang di 3 sekrup milik relay yang tidak klik (di modul 2-channel, tiap relay punya grup 3 sekrup sendiri), atau ujung pin dupont tidak terjepit sekrup. Pakai kabel yang dikupas ±5 mm, bukan pin dupont, di terminal sekrup. `COM` hampir selalu terminal tengah. Bedakan `NO`/`NC` dengan tulisan PCB atau multimeter *continuity*.
+- **Relay ON terus saat `data_logger` jalan** (dialami 2026-12-10): ini bug firmware, bukan wiring. Di core ESP32 3.x, `digitalWrite` sebelum `pinMode` diabaikan, sehingga GPIO26 keluar LOW dan relay active-LOW menyala. `hw_test` tidak memperlihatkan bug ini karena menulis ulang relay tiap 5 detik. Ciri-cirinya: relay langsung mati saat kabel `IN1` dicabut. Sudah diperbaiki di keempat sketch ESP32 dengan urutan `gpio_set_level` → `pinMode` → `digitalWrite`. Setelah `data_logger` versi perbaikan di-upload, LED relay mati dan kipas diam (dicek 2026-12-10).
 
 ---
 
 ## 4. Checklist keselamatan relay & kipas
 
 - [ ] Pakai **kipas DC tegangan rendah** (5V/12V). Hindari kipas AC 220V di breadboard. Jika terpaksa memakai AC, kabel 220V tidak boleh lewat breadboard, semua sambungan terisolasi, dan diawasi orang yang paham listrik.
-- [ ] Kipas mendapat daya dari suplai terpisah, bukan dari pin ESP32.
-- [ ] Beban kipas lewat `COM`–`NO`, sehingga kipas mati saat relay tidak aktif.
-- [ ] Arus dan tegangan kipas di bawah rating kontak relay (lihat tulisan di badan relay, mis. `10A 30VDC`).
-- [ ] Polaritas kipas DC dan suplai sudah benar sebelum dinyalakan.
-- [ ] Kipas tidak menyala sesaat saat ESP32 di-reset (uji boot di atas lulus).
+- [x] Kipas mendapat daya dari suplai terpisah, bukan dari pin ESP32 (adaptor 12V terpisah).
+- [x] Beban kipas lewat `COM`–`NO`, sehingga kipas mati saat relay tidak aktif (uji 2026-12-10: kipas menyala bersamaan dengan LED relay).
+- [x] Arus dan tegangan kipas di bawah rating kontak relay (kipas 12V 0,23A, kontak 10A 30VDC).
+- [x] Polaritas kipas DC dan suplai sudah benar sebelum dinyalakan.
+- [x] Kipas tidak menyala sesaat saat ESP32 di-reset (dicek ulang 2026-12-10 dengan `data_logger` versi perbaikan: tombol `EN` ditekan beberapa kali, kipas tetap diam). Sebelum perbaikan, relay ikut ON setelah boot karena bug urutan `pinMode` (lihat bagian 3).
 - [ ] Cabut semua sumber daya sebelum mengubah wiring.
 - [ ] Tidak ada ujung kabel terkelupas yang bisa menyentuh pin lain atau benda logam.
 - [ ] Baling-baling punya pelindung dan jauh dari jari serta kabel.
@@ -155,5 +182,5 @@ Rentang ukur DHT11 adalah 0–50 °C dan 20–90 % RH.
 
 - [x] Serial menampilkan suhu & kelembapan yang masuk akal tiap 2 detik tanpa NaN berulang (uji 2026-12-09: 24.4 °C, 56 %, 12 pembacaan tanpa NaN).
 - [x] Tiga LED dan relay merespons sesuai sketch uji, dan relay tidak berbunyi klik saat boot (uji 2026-12-09, tahap A–D dan F).
-- [ ] Tahap E (kipas + suplai DC) menyusul setelah kipas tersedia, paling lambat sebelum M5.
+- [x] Tahap E (kipas + suplai DC): uji 2026-12-10, kipas 12V nyala-mati tiap 5 detik mengikuti log `[RELAY]`, ESP32 tidak reset saat kipas ON. Uji boot (tahap F) dengan kipas terpasang juga lulus: kipas tetap diam saat tombol `EN` ditekan beberapa kali.
 - [ ] Foto wiring rapi sudah diambil (rubrik hardware 20%).
