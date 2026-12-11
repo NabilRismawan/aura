@@ -1,0 +1,550 @@
+14:53:12 [perekam] reset lewat EN
+14:53:12 ets Jul 29 2019 12:21:46
+14:53:12 
+14:53:12 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:12 configsip: 0, SPIWP:0xee
+14:53:12 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:12 mode:DIO, clock div:1
+14:53:12 load:0x3fff0030,len:5084
+14:53:12 ho 0 tail 12 room 4
+14:53:12 load:0x40078000,len:16716
+14:53:12 load:0x40080400,len:3452
+14:53:12 entry 0x4008059c
+14:53:13 �
+14:53:13 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:13 # Model: input 96x96, 2 label, mode resize 1
+14:53:13 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:15 
+14:53:15 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:15 
+14:53:15 
+14:53:15 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:15 
+14:53:15 
+14:53:15 
+14:53:15 
+14:53:15 ELF file SHA256: 9239718a0
+14:53:15 
+14:53:15 Rebooting...
+14:53:15 ets Jul 29 2019 12:21:46
+14:53:15 
+14:53:15 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:15 configsip: 0, SPIWP:0xee
+14:53:15 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:15 mode:DIO, clock div:1
+14:53:15 load:0x3fff0030,len:5084
+14:53:15 ho 0 tail 12 room 4
+14:53:15 load:0x40078000,len:16716
+14:53:15 load:0x40080400,len:3452
+14:53:15 entry 0x4008059c
+14:53:16 �
+14:53:16 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:16 # Model: input 96x96, 2 label, mode resize 1
+14:53:16 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:16 cam_hal: FBQ-RCV
+14:53:18 
+14:53:18 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:18 
+14:53:18 
+14:53:18 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:18 
+14:53:18 
+14:53:18 
+14:53:18 
+14:53:18 ELF file SHA256: 9239718a0
+14:53:18 
+14:53:18 Rebooting...
+14:53:18 ets Jul 29 2019 12:21:46
+14:53:18 
+14:53:18 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:18 configsip: 0, SPIWP:0xee
+14:53:18 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:18 mode:DIO, clock div:1
+14:53:18 load:0x3fff0030,len:5084
+14:53:18 ho 0 tail 12 room 4
+14:53:18 load:0x40078000,len:16716
+14:53:18 load:0x40080400,len:3452
+14:53:18 entry 0x4008059c
+14:53:19 �
+14:53:19 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:19 # Model: input 96x96, 2 label, mode resize 1
+14:53:19 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:21 
+14:53:21 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:21 
+14:53:21 
+14:53:21 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:21 
+14:53:21 
+14:53:21 
+14:53:21 
+14:53:21 ELF file SHA256: 9239718a0
+14:53:21 
+14:53:21 Rebooting...
+14:53:21 ets Jul 29 2019 12:21:46
+14:53:21 
+14:53:21 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:21 configsip: 0, SPIWP:0xee
+14:53:21 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:21 mode:DIO, clock div:1
+14:53:21 load:0x3fff0030,len:5084
+14:53:21 ho 0 tail 12 room 4
+14:53:21 load:0x40078000,len:16716
+14:53:21 load:0x40080400,len:3452
+14:53:21 entry 0x4008059c
+14:53:22 �
+14:53:22 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:22 # Model: input 96x96, 2 label, mode resize 1
+14:53:23 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:24 Guru Meditation Error: Core  1 panic'ed (LoadStoreAlignment). Exception was unhandled.
+14:53:24 
+14:53:24 Core  1 register dump:
+14:53:24 PC      : 0x4008ec7e  PS      : 0x00060933  A0      : 0x8008e546  A1      : 0x3ffb1e00
+14:53:24 A2      : 0x3f847ec0  A3      : 0x0000900c  A4      : 0x00060920  A5      : 0x00000000
+14:53:24 A6      : 0x00060923  A7      : 0x3ffcb03c  A8      : 0x00009400  A9      : 0x0000000f
+14:53:24 A10     : 0x0000001b  A11     : 0x3f800014  A12     : 0x403b3f3e  A13     : 0x3f800038
+14:53:24 A14     : 0x3f800078  A15     : 0x373d3c35  SAR     : 0x00000016  EXCCAUSE: 0x00000009
+14:53:24 EXCVADDR: 0x403b3f46  LBEG    : 0x400835b1  LEND    : 0x400835bc  LCOUNT  : 0x00000027
+14:53:24 
+14:53:24 
+14:53:24 Backtrace: 0x4008ec7b:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:24 
+14:53:24 
+14:53:24 
+14:53:24 
+14:53:24 ELF file SHA256: 9239718a0
+14:53:24 
+14:53:24 Rebooting...
+14:53:24 ets Jul 29 2019 12:21:46
+14:53:24 
+14:53:24 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:24 configsip: 0, SPIWP:0xee
+14:53:24 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:24 mode:DIO, clock div:1
+14:53:24 load:0x3fff0030,len:5084
+14:53:24 ho 0 tail 12 room 4
+14:53:24 load:0x40078000,len:16716
+14:53:24 load:0x40080400,len:3452
+14:53:24 entry 0x4008059c
+14:53:26 �
+14:53:26 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:26 # Model: input 96x96, 2 label, mode resize 1
+14:53:26 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:27 
+14:53:27 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:27 
+14:53:27 
+14:53:27 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:27 
+14:53:27 
+14:53:27 
+14:53:27 
+14:53:27 ELF file SHA256: 9239718a0
+14:53:27 
+14:53:28 Rebooting...
+14:53:28 ets Jul 29 2019 12:21:46
+14:53:28 
+14:53:28 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:28 configsip: 0, SPIWP:0xee
+14:53:28 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:28 mode:DIO, clock div:1
+14:53:28 load:0x3fff0030,len:5084
+14:53:28 ho 0 tail 12 room 4
+14:53:28 load:0x40078000,len:16716
+14:53:28 load:0x40080400,len:3452
+14:53:28 entry 0x4008059c
+14:53:29 �
+14:53:29 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:29 # Model: input 96x96, 2 label, mode resize 1
+14:53:29 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:29 cam_hal: FBQ-RCV
+14:53:31 
+14:53:31 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:31 
+14:53:31 
+14:53:31 Backtrace: 0x400895d4:0x3ffb1ae0 0x40089599:0x3ffb1b00 0x4008faa1:0x3ffb1b20 0x4008eb89:0x3ffb1c60 0x4008e543:0x3ffb1c80 0x4008e6b4:0x3ffb1ca0 0x40082bd9:0x3ffb1cc0 0x40082bf5:0x3ffb1cf0 0x4008292c:0x3ffb1d10 0x4008fae7:0x3ffb1d30 0x400d4621:0x3ffb1d50 0x400d2c89:0x3ffb1d70 0x400d7f2e:0x3ffb1d90 0x400d2ce5:0x3ffb1e30 0x400d35d4:0x3ffb1e50 0x400d3065:0x3ffb1f00 0x400d3e79:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:31 
+14:53:31 
+14:53:31 
+14:53:31 
+14:53:31 ELF file SHA256: 9239718a0
+14:53:31 
+14:53:31 Rebooting...
+14:53:31 ets Jul 29 2019 12:21:46
+14:53:31 
+14:53:31 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:31 configsip: 0, SPIWP:0xee
+14:53:31 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:31 mode:DIO, clock div:1
+14:53:31 load:0x3fff0030,len:5084
+14:53:31 ho 0 tail 12 room 4
+14:53:31 load:0x40078000,len:16716
+14:53:31 load:0x40080400,len:3452
+14:53:31 entry 0x4008059c
+14:53:32 �
+14:53:32 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:32 # Model: input 96x96, 2 label, mode resize 1
+14:53:32 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:34 
+14:53:34 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:34 
+14:53:34 
+14:53:34 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:34 
+14:53:34 
+14:53:34 
+14:53:34 
+14:53:34 ELF file SHA256: 9239718a0
+14:53:34 
+14:53:34 Rebooting...
+14:53:34 ets Jul 29 2019 12:21:46
+14:53:34 
+14:53:34 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:34 configsip: 0, SPIWP:0xee
+14:53:34 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:34 mode:DIO, clock div:1
+14:53:34 load:0x3fff0030,len:5084
+14:53:34 ho 0 tail 12 room 4
+14:53:34 load:0x40078000,len:16716
+14:53:34 load:0x40080400,len:3452
+14:53:34 entry 0x4008059c
+14:53:35 �
+14:53:35 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:35 # Model: input 96x96, 2 label, mode resize 1
+14:53:35 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:36 cam_hal: FBQ-RCV
+14:53:37 
+14:53:37 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:37 
+14:53:37 
+14:53:37 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:37 
+14:53:37 
+14:53:37 
+14:53:37 
+14:53:37 ELF file SHA256: 9239718a0
+14:53:37 
+14:53:37 Rebooting...
+14:53:37 ets Jul 29 2019 12:21:46
+14:53:37 
+14:53:37 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:37 configsip: 0, SPIWP:0xee
+14:53:37 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:37 mode:DIO, clock div:1
+14:53:37 load:0x3fff0030,len:5084
+14:53:37 ho 0 tail 12 room 4
+14:53:37 load:0x40078000,len:16716
+14:53:37 load:0x40080400,len:3452
+14:53:37 entry 0x4008059c
+14:53:38 �
+14:53:38 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:38 # Model: input 96x96, 2 label, mode resize 1
+14:53:39 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:39 cam_hal: FBQ-RCV
+14:53:40 
+14:53:40 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:40 
+14:53:40 
+14:53:40 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:40 
+14:53:40 
+14:53:40 
+14:53:40 
+14:53:40 ELF file SHA256: 9239718a0
+14:53:40 
+14:53:40 Rebooting...
+14:53:40 ets Jul 29 2019 12:21:46
+14:53:40 
+14:53:40 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:40 configsip: 0, SPIWP:0xee
+14:53:40 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:40 mode:DIO, clock div:1
+14:53:40 load:0x3fff0030,len:5084
+14:53:40 ho 0 tail 12 room 4
+14:53:40 load:0x40078000,len:16716
+14:53:40 load:0x40080400,len:3452
+14:53:40 entry 0x4008059c
+14:53:42 �
+14:53:42 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:42 # Model: input 96x96, 2 label, mode resize 1
+14:53:42 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:42 cam_hal: FBQ-RCV
+14:53:43 Guru Meditation Error: Core  1 panic'ed (StoreProhibited). Exception was unhandled.
+14:53:43 
+14:53:43 Core  1 register dump:
+14:53:43 PC      : 0x4008ec7c  PS      : 0x00060333  A0      : 0x8008e546  A1      : 0x3ffb1c60
+14:53:43 A2      : 0x4d382c4c  A3      : 0x0003694d  A4      : 0x00060320  A5      : 0x00000001
+14:53:43 A6      : 0x00060323  A7      : 0x3ffcb03c  A8      : 0x00037000  A9      : 0x0000000f
+14:53:43 A10     : 0x0000001b  A11     : 0x3f800014  A12     : 0x00443226  A13     : 0x3f800038
+14:53:43 A14     : 0x3f800078  A15     : 0x00443226  SAR     : 0x00000014  EXCCAUSE: 0x0000001d
+14:53:43 EXCVADDR: 0x00443232  LBEG    : 0x400835b1  LEND    : 0x400835bc  LCOUNT  : 0x00000026
+14:53:43 
+14:53:43 
+14:53:44 Backtrace: 0x4008ec79:0x3ffb1c60 0x4008e543:0x3ffb1c80 0x4008e6b4:0x3ffb1ca0 0x40082bd9:0x3ffb1cc0 0x40082bf5:0x3ffb1cf0 0x4008292c:0x3ffb1d10 0x4008fae7:0x3ffb1d30 0x400d4621:0x3ffb1d50 0x400d2c89:0x3ffb1d70 0x400d7f2e:0x3ffb1d90 0x400d2ce5:0x3ffb1e30 0x400d35d4:0x3ffb1e50 0x400d3065:0x3ffb1f00 0x400d3e79:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:44 
+14:53:44 
+14:53:44 
+14:53:44 
+14:53:44 ELF file SHA256: 9239718a0
+14:53:44 
+14:53:44 Rebooting...
+14:53:44 ets Jul 29 2019 12:21:46
+14:53:44 
+14:53:44 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:44 configsip: 0, SPIWP:0xee
+14:53:44 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:44 mode:DIO, clock div:1
+14:53:44 load:0x3fff0030,len:5084
+14:53:44 ho 0 tail 12 room 4
+14:53:44 load:0x40078000,len:16716
+14:53:44 load:0x40080400,len:3452
+14:53:44 entry 0x4008059c
+14:53:45 �
+14:53:45 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:45 # Model: input 96x96, 2 label, mode resize 1
+14:53:45 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:47 Guru Meditation Error: Core  1 panic'ed (StoreProhibited). Exception was unhandled.
+14:53:47 
+14:53:47 Core  1 register dump:
+14:53:47 PC      : 0x4008ee16  PS      : 0x00060b33  A0      : 0x8008e546  A1      : 0x3ffb1e00
+14:53:47 A2      : 0x3f847ec0  A3      : 0x00000007  A4      : 0x00060b20  A5      : 0x00000000
+14:53:47 A6      : 0x00000005  A7      : 0x00000020  A8      : 0x00000017  A9      : 0x0000000f
+14:53:47 A10     : 0x00424900  A11     : 0x3f800014  A12     : 0x3f847ec8  A13     : 0x3f800038
+14:53:47 A14     : 0x3f800078  A15     : 0x3f8512c4  SAR     : 0x0000001b  EXCCAUSE: 0x0000001d
+14:53:47 EXCVADDR: 0x0042490c  LBEG    : 0x400835b1  LEND    : 0x400835bc  LCOUNT  : 0x00000026
+14:53:47 
+14:53:47 
+14:53:47 Backtrace: 0x4008ee13:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:47 
+14:53:47 
+14:53:47 
+14:53:47 
+14:53:47 ELF file SHA256: 9239718a0
+14:53:47 
+14:53:47 Rebooting...
+14:53:47 ets Jul 29 2019 12:21:46
+14:53:47 
+14:53:47 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:47 configsip: 0, SPIWP:0xee
+14:53:47 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:47 mode:DIO, clock div:1
+14:53:47 load:0x3fff0030,len:5084
+14:53:47 ho 0 tail 12 room 4
+14:53:47 load:0x40078000,len:16716
+14:53:47 load:0x40080400,len:3452
+14:53:47 entry 0x4008059c
+14:53:48 �
+14:53:48 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:48 # Model: input 96x96, 2 label, mode resize 1
+14:53:48 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:50 
+14:53:50 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:53:50 
+14:53:50 
+14:53:50 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:50 
+14:53:50 
+14:53:50 
+14:53:50 
+14:53:50 ELF file SHA256: 9239718a0
+14:53:50 
+14:53:50 Rebooting...
+14:53:50 ets Jul 29 2019 12:21:46
+14:53:50 
+14:53:50 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:50 configsip: 0, SPIWP:0xee
+14:53:50 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:50 mode:DIO, clock div:1
+14:53:50 load:0x3fff0030,len:5084
+14:53:50 ho 0 tail 12 room 4
+14:53:50 load:0x40078000,len:16716
+14:53:50 load:0x40080400,len:3452
+14:53:50 entry 0x4008059c
+14:53:51 �
+14:53:51 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:51 # Model: input 96x96, 2 label, mode resize 1
+14:53:51 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:53 Guru Meditation Error: Core  1 panic'ed (StoreProhibited). Exception was unhandled.
+14:53:53 
+14:53:53 Core  1 register dump:
+14:53:53 PC      : 0x4008ee16  PS      : 0x00060b33  A0      : 0x8008e546  A1      : 0x3ffb1e00
+14:53:53 A2      : 0x3f847ec0  A3      : 0x00000007  A4      : 0x00060b20  A5      : 0x00000000
+14:53:53 A6      : 0x00000005  A7      : 0x00000020  A8      : 0x00000017  A9      : 0x00000009
+14:53:53 A10     : 0x00456700  A11     : 0x3f800014  A12     : 0x3f847ec8  A13     : 0x3f800038
+14:53:53 A14     : 0x3f800078  A15     : 0x3f8512c4  SAR     : 0x0000001b  EXCCAUSE: 0x0000001d
+14:53:53 EXCVADDR: 0x0045670c  LBEG    : 0x400835b1  LEND    : 0x400835bc  LCOUNT  : 0x00000027
+14:53:53 
+14:53:53 
+14:53:53 Backtrace: 0x4008ee13:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:53 
+14:53:53 
+14:53:53 
+14:53:53 
+14:53:53 ELF file SHA256: 9239718a0
+14:53:53 
+14:53:53 Rebooting...
+14:53:53 ets Jul 29 2019 12:21:46
+14:53:53 
+14:53:53 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:53 configsip: 0, SPIWP:0xee
+14:53:53 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:53 mode:DIO, clock div:1
+14:53:53 load:0x3fff0030,len:5084
+14:53:53 ho 0 tail 12 room 4
+14:53:53 load:0x40078000,len:16716
+14:53:53 load:0x40080400,len:3452
+14:53:53 entry 0x4008059c
+14:53:54 �
+14:53:54 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:54 # Model: input 96x96, 2 label, mode resize 1
+14:53:55 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:53:56 Guru Meditation Error: Core  1 panic'ed (StoreProhibited). Exception was unhandled.
+14:53:56 
+14:53:56 Core  1 register dump:
+14:53:56 PC      : 0x4008ee16  PS      : 0x00060b33  A0      : 0x8008e546  A1      : 0x3ffb1e00
+14:53:56 A2      : 0x3f847ec0  A3      : 0x00000007  A4      : 0x00060b20  A5      : 0x00000000
+14:53:56 A6      : 0x00000005  A7      : 0x00000020  A8      : 0x00000017  A9      : 0x00000016
+14:53:56 A10     : 0xaf429fb1  A11     : 0x3f800014  A12     : 0x3f847ec8  A13     : 0x3f800038
+14:53:56 A14     : 0x3f800078  A15     : 0x3f8512c4  SAR     : 0x0000001b  EXCCAUSE: 0x0000001d
+14:53:56 EXCVADDR: 0xaf429fbd  LBEG    : 0x400835b1  LEND    : 0x400835bc  LCOUNT  : 0x00000027
+14:53:56 
+14:53:56 
+14:53:56 Backtrace: 0x4008ee13:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:53:56 
+14:53:56 
+14:53:56 
+14:53:56 
+14:53:56 ELF file SHA256: 9239718a0
+14:53:56 
+14:53:56 Rebooting...
+14:53:56 ets Jul 29 2019 12:21:46
+14:53:56 
+14:53:56 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:53:56 configsip: 0, SPIWP:0xee
+14:53:56 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:53:56 mode:DIO, clock div:1
+14:53:56 load:0x3fff0030,len:5084
+14:53:56 ho 0 tail 12 room 4
+14:53:56 load:0x40078000,len:16716
+14:53:56 load:0x40080400,len:3452
+14:53:56 entry 0x4008059c
+14:53:58 �
+14:53:58 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:53:58 # Model: input 96x96, 2 label, mode resize 1
+14:53:58 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:54:00 Guru Meditation Error: Core  1 panic'ed (StoreProhibited). Exception was unhandled.
+14:54:00 
+14:54:00 Core  1 register dump:
+14:54:00 PC      : 0x4008ee16  PS      : 0x00060b33  A0      : 0x8008e546  A1      : 0x3ffb1e00
+14:54:00 A2      : 0x3f847ec0  A3      : 0x00000007  A4      : 0x00060b20  A5      : 0x00000000
+14:54:00 A6      : 0x00000005  A7      : 0x00000020  A8      : 0x00000017  A9      : 0x0000000c
+14:54:00 A10     : 0x003f4e00  A11     : 0x3f800014  A12     : 0x3f847ec8  A13     : 0x3f800038
+14:54:00 A14     : 0x3f800078  A15     : 0x3f8512c4  SAR     : 0x0000001b  EXCCAUSE: 0x0000001d
+14:54:00 EXCVADDR: 0x003f4e0c  LBEG    : 0x400835b1  LEND    : 0x400835bc  LCOUNT  : 0x00000026
+14:54:00 
+14:54:00 
+14:54:00 Backtrace: 0x4008ee13:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:54:00 
+14:54:00 
+14:54:00 
+14:54:00 
+14:54:00 ELF file SHA256: 9239718a0
+14:54:00 
+14:54:00 Rebooting...
+14:54:00 ets Jul 29 2019 12:21:46
+14:54:00 
+14:54:00 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:54:00 configsip: 0, SPIWP:0xee
+14:54:00 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:54:00 mode:DIO, clock div:1
+14:54:00 load:0x3fff0030,len:5084
+14:54:00 ho 0 tail 12 room 4
+14:54:00 load:0x40078000,len:16716
+14:54:00 load:0x40080400,len:3452
+14:54:00 entry 0x4008059c
+14:54:01 �
+14:54:01 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:54:01 # Model: input 96x96, 2 label, mode resize 1
+14:54:01 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:54:03 
+14:54:03 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:54:03 
+14:54:03 
+14:54:03 Backtrace: 0x400895d4:0x3ffb1ae0 0x40089599:0x3ffb1b00 0x4008faa1:0x3ffb1b20 0x4008eb89:0x3ffb1c60 0x4008e543:0x3ffb1c80 0x4008e6b4:0x3ffb1ca0 0x40082bd9:0x3ffb1cc0 0x40082bf5:0x3ffb1cf0 0x4008292c:0x3ffb1d10 0x4008fae7:0x3ffb1d30 0x400d4621:0x3ffb1d50 0x400d2c89:0x3ffb1d70 0x400d7f2e:0x3ffb1d90 0x400d2ce5:0x3ffb1e30 0x400d35d4:0x3ffb1e50 0x400d3065:0x3ffb1f00 0x400d3e79:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:54:03 
+14:54:03 
+14:54:03 
+14:54:03 
+14:54:03 ELF file SHA256: 9239718a0
+14:54:03 
+14:54:03 Rebooting...
+14:54:03 ets Jul 29 2019 12:21:46
+14:54:03 
+14:54:03 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:54:03 configsip: 0, SPIWP:0xee
+14:54:03 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:54:03 mode:DIO, clock div:1
+14:54:03 load:0x3fff0030,len:5084
+14:54:03 ho 0 tail 12 room 4
+14:54:03 load:0x40078000,len:16716
+14:54:03 load:0x40080400,len:3452
+14:54:03 entry 0x4008059c
+14:54:04 �
+14:54:04 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:54:04 # Model: input 96x96, 2 label, mode resize 1
+14:54:04 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:54:05 cam_hal: FBQ-RCV
+14:54:06 
+14:54:06 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:54:06 
+14:54:06 
+14:54:06 Backtrace: 0x400895d4:0x3ffb1c80 0x40089599:0x3ffb1ca0 0x4008faa1:0x3ffb1cc0 0x4008eb89:0x3ffb1e00 0x4008e543:0x3ffb1e20 0x4008e6b4:0x3ffb1e40 0x40082bd9:0x3ffb1e60 0x40082bf5:0x3ffb1e90 0x4008292c:0x3ffb1eb0 0x4008fae7:0x3ffb1ed0 0x400d4621:0x3ffb1ef0 0x400d2d49:0x3ffb1f10 0x400d3c7f:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:54:06 
+14:54:06 
+14:54:06 
+14:54:06 
+14:54:06 ELF file SHA256: 9239718a0
+14:54:06 
+14:54:06 Rebooting...
+14:54:06 ets Jul 29 2019 12:21:46
+14:54:06 
+14:54:06 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:54:06 configsip: 0, SPIWP:0xee
+14:54:06 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:54:06 mode:DIO, clock div:1
+14:54:06 load:0x3fff0030,len:5084
+14:54:06 ho 0 tail 12 room 4
+14:54:06 load:0x40078000,len:16716
+14:54:06 load:0x40080400,len:3452
+14:54:06 entry 0x4008059c
+14:54:07 �
+14:54:07 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:54:07 # Model: input 96x96, 2 label, mode resize 1
+14:54:08 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+14:54:09 
+14:54:09 assert failed: block_trim_free tlsf_control_functions.h:548 (block_is_free(block) && "block must be free")
+14:54:09 
+14:54:09 
+14:54:09 Backtrace: 0x400895d4:0x3ffb1ae0 0x40089599:0x3ffb1b00 0x4008faa1:0x3ffb1b20 0x4008eb89:0x3ffb1c60 0x4008e543:0x3ffb1c80 0x4008e6b4:0x3ffb1ca0 0x40082bd9:0x3ffb1cc0 0x40082bf5:0x3ffb1cf0 0x4008292c:0x3ffb1d10 0x4008fae7:0x3ffb1d30 0x400d4621:0x3ffb1d50 0x400d2c89:0x3ffb1d70 0x400d7f2e:0x3ffb1d90 0x400d2ce5:0x3ffb1e30 0x400d35d4:0x3ffb1e50 0x400d3065:0x3ffb1f00 0x400d3e79:0x3ffb1f30 0x400d3f7d:0x3ffb1fe0 0x400d400c:0x3ffb2000 0x400d42bb:0x3ffb20f0 0x400db258:0x3ffb2130 0x4008a179:0x3ffb2150
+14:54:09 
+14:54:09 
+14:54:09 
+14:54:09 
+14:54:09 ELF file SHA256: 9239718a0
+14:54:09 
+14:54:09 Rebooting...
+14:54:09 ets Jul 29 2019 12:21:46
+14:54:09 
+14:54:09 rst:0xc (SW_CPU_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+14:54:09 configsip: 0, SPIWP:0xee
+14:54:09 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+14:54:09 mode:DIO, clock div:1
+14:54:09 load:0x3fff0030,len:5084
+14:54:09 ho 0 tail 12 room 4
+14:54:09 load:0x40078000,len:16716
+14:54:09 load:0x40080400,len:3452
+14:54:09 entry 0x4008059c
+14:54:11 �
+14:54:11 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+14:54:11 # Model: input 96x96, 2 label, mode resize 1
+14:54:11 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya

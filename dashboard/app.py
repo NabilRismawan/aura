@@ -83,7 +83,7 @@ def baca_config(path: Path) -> dict | None:
 
 
 MODEL_BAWAAN_LLM = {
-    "gemini": "gemini-2.5-flash",
+    "gemini": "gemini-3.5-flash-lite",
     "groq": "llama-3.3-70b-versatile",
     "openai": "gpt-4o-mini",
 }
