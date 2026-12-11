@@ -182,6 +182,13 @@ Pengaturan proyek Edge Impulse (`AURA_OKUPANSI`, terpisah dari model kenyamanan)
 
 ---
 
+## Uji Integrasi (M8) dan Bahan Laporan (M10)
+
+- Rencana uji integrasi, log hasil, cara mengambil bukti, dan daftar bug (bahan *Kendala & Solusi*): [`docs/m8_rencana_uji.md`](docs/m8_rencana_uji.md).
+- Bahan laporan `.docx` per bagian (14 bagian), lengkap dengan sumber angka dan daftar bahan yang masih **[PERLU DATA]**: [`docs/m10_bahan_laporan.md`](docs/m10_bahan_laporan.md).
+
+---
+
 ## Topik MQTT
 Semua topik memakai satu **prefix** yang diatur di file konfigurasi (bukan di-*hard-code*):
 
