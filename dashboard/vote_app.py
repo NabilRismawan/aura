@@ -8,9 +8,15 @@ timestamp, session_id, round_id, voter, vote.
 Ronde vote berganti setiap --interval-menit (default 3) mengikuti jam laptop.
 Satu voter dihitung sekali per ronde; jika vote diganti, vote terakhir yang berlaku.
 
+Opsi khusus pengambilan data (--maju-jika-lengkap): ronde langsung berganti begitu
+semua nama di voters.txt sudah vote (paling cepat --min-detik, bawaan 10 detik =
+satu bacaan sensor), dan paling lama tetap --interval-menit. Sistem akhir tidak
+memakai opsi ini. Sebut pemakaiannya di laporan.
+
 Jalankan dari folder repo (laptop yang sama dengan logger Serial):
     .\\.venv\\Scripts\\python.exe -m streamlit run dashboard\\vote_app.py --server.address 0.0.0.0 -- --session S01_pagi
 Opsi setelah "--": --interval-menit 3  --voters dashboard\\voters.txt  --raw-dir data\\raw
+                   --maju-jika-lengkap  --min-detik 10
 """
 
 import argparse
@@ -64,6 +70,10 @@ def baca_argumen() -> argparse.Namespace | None:
     parser.add_argument("--interval-menit", type=float, default=3.0)
     parser.add_argument("--voters", default=str(ROOT / "dashboard" / "voters.txt"))
     parser.add_argument("--raw-dir", default=str(ROOT / "data" / "raw"))
+    parser.add_argument("--maju-jika-lengkap", action="store_true",
+                        help="khusus pengambilan data: ronde berganti begitu semua voter sudah vote")
+    parser.add_argument("--min-detik", type=float, default=10.0,
+                        help="durasi minimal ronde pada --maju-jika-lengkap (sensor membaca tiap 10 detik)")
     try:
         return parser.parse_args(sys.argv[1:])
     except SystemExit:
@@ -71,9 +81,15 @@ def baca_argumen() -> argparse.Namespace | None:
 
 
 @st.cache_resource
-def kunci_file() -> threading.Lock:
+def kunci_file() -> threading.RLock:
     """Satu kunci bersama untuk semua HP agar penulisan CSV tidak bertabrakan."""
-    return threading.Lock()
+    return threading.RLock()  # reentrant: kirim_vote memegangnya saat menentukan ronde lalu menyimpan
+
+
+@st.cache_resource
+def waktu_mulai_app() -> float:
+    """Acuan ronde pertama mode --maju-jika-lengkap (sama untuk semua HP)."""
+    return time.time()
 
 
 def muat_voters(path: Path) -> list[str]:
@@ -89,7 +105,53 @@ def ronde_sekarang(interval_s: float) -> tuple[int, float]:
     return int(sekarang // interval_s), interval_s - (sekarang % interval_s)
 
 
+ID_DINAMIS_MIN = 10**9  # round_id mode dinamis = detik epoch awal ronde, jauh di atas id mode jam
+
+
+def ke_epoch(ts: str) -> float:
+    return datetime.strptime(ts, "%Y-%m-%d %H:%M:%S").timestamp()
+
+
+def ronde_dinamis(df: pd.DataFrame, interval_s: float, min_s: float, voters: list[str],
+                  acuan: float, sekarang: float | None = None) -> tuple[int, float]:
+    """Mode --maju-jika-lengkap: (round_id = detik awal ronde, sisa detik).
+
+    Ronde berakhir saat semua voter sudah vote (paling cepat min_s setelah mulai) atau
+    setelah interval_s. Semua HP menghitung dari CSV yang sama, jadi round_id-nya sama.
+    """
+    sekarang = time.time() if sekarang is None else sekarang
+    if not df.empty:
+        rid = pd.to_numeric(df["round_id"], errors="coerce")
+        dinamis = df[rid >= ID_DINAMIS_MIN]
+        if not dinamis.empty:
+            mulai = int(pd.to_numeric(dinamis["round_id"]).max())
+            g = dinamis[(pd.to_numeric(dinamis["round_id"]) == mulai) & dinamis["voter"].isin(voters)]
+            akhir = mulai + interval_s
+            if g["voter"].nunique() >= len(voters):
+                # Ronde lengkap saat voter terakhir memberi vote pertamanya
+                lengkap = max(ke_epoch(ts) for ts in g.groupby("voter")["timestamp"].min())
+                akhir = min(akhir, max(lengkap, mulai + min_s))
+            if sekarang < akhir:
+                return mulai, akhir - sekarang
+            acuan = max(acuan, akhir)
+    # Tanpa ronde berjalan: ronde bergulir tiap interval_s sejak acuan
+    k = max(0, int((sekarang - acuan) // interval_s))
+    mulai = acuan + k * interval_s
+    return int(mulai), mulai + interval_s - sekarang
+
+
+def ronde_aktif(df: pd.DataFrame | None = None) -> tuple[int, float]:
+    """Ronde yang sedang berjalan sesuai mode aplikasi."""
+    if not MAJU_JIKA_LENGKAP:
+        return ronde_sekarang(INTERVAL_S)
+    if df is None:
+        df = baca_votes(PATH_VOTES)
+    return ronde_dinamis(df, INTERVAL_S, MIN_S, VOTERS, waktu_mulai_app())
+
+
 def label_ronde(round_id: int, interval_s: float) -> str:
+    if round_id >= ID_DINAMIS_MIN:
+        return datetime.fromtimestamp(round_id).strftime("%H:%M:%S")
     mulai = datetime.fromtimestamp(round_id * interval_s).strftime("%H:%M")
     selesai = datetime.fromtimestamp((round_id + 1) * interval_s).strftime("%H:%M")
     return f"{mulai}-{selesai}"
@@ -159,14 +221,15 @@ def kirim_vote(label: str, path: Path, session_id: str, interval_s: float) -> No
     if not voter:
         st.session_state["pesan"] = "Pilih nama kamu dulu."
         return
-    round_id, _ = ronde_sekarang(interval_s)
-    simpan_vote(path, {
-        "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "session_id": session_id,
-        "round_id": round_id,
-        "voter": voter,
-        "vote": label,
-    })
+    with kunci_file():  # tentukan ronde dan simpan dalam satu kunci agar HP lain tidak menyela
+        round_id, _ = ronde_aktif()
+        simpan_vote(path, {
+            "timestamp": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "session_id": session_id,
+            "round_id": round_id,
+            "voter": voter,
+            "vote": label,
+        })
     st.session_state["pesan"] = f"Vote {label} dari {voter} tercatat."
 
 
@@ -200,6 +263,8 @@ if args is None or not POLA_SESI.match(args.session or ""):
 
 SESSION_ID = args.session
 INTERVAL_S = max(30.0, args.interval_menit * 60)
+MAJU_JIKA_LENGKAP = args.maju_jika_lengkap
+MIN_S = min(INTERVAL_S, max(10.0, args.min_detik))
 RAW_DIR = Path(args.raw_dir)
 RAW_DIR.mkdir(parents=True, exist_ok=True)
 PATH_VOTES = RAW_DIR / f"votes_{SESSION_ID}.csv"
@@ -212,7 +277,11 @@ if not VOTERS:
 with st.sidebar:
     st.subheader("Info sesi")
     st.write(f"**Sesi:** `{SESSION_ID}`")
-    st.write(f"**Ronde:** tiap {INTERVAL_S / 60:g} menit")
+    if MAJU_JIKA_LENGKAP:
+        st.write(f"**Ronde:** maks {INTERVAL_S:g} detik, langsung berganti jika semua sudah vote "
+                 f"(min {MIN_S:g} detik). Khusus pengambilan data.")
+    else:
+        st.write(f"**Ronde:** tiap {INTERVAL_S / 60:g} menit")
     st.write(f"**Buka di HP:** `http://{ip_lan()}:{st.get_option('server.port')}`")
     st.caption(f"Vote disimpan ke `{PATH_VOTES}`")
 
@@ -226,7 +295,7 @@ st.selectbox("Nama kamu", VOTERS, key="voter", placeholder="Pilih nama kamu...",
              on_change=simpan_voter_ke_url)
 
 
-@st.fragment(run_every=2)
+@st.fragment(run_every=1 if MAJU_JIKA_LENGKAP else 2)
 def panel_status() -> None:
     """Diperbarui otomatis tiap 2 detik: status vote di ronde aktif.
 
@@ -234,8 +303,8 @@ def panel_status() -> None:
     jalan tiap detik walau HP menunda pembaruan dari server.
     """
     voter = st.session_state.get("voter")
-    round_id, _ = ronde_sekarang(INTERVAL_S)
     df = baca_votes(PATH_VOTES)
+    round_id, sisa = ronde_aktif(df)
     ronde_ini = df[df["round_id"] == round_id] if not df.empty else df
 
     vote_saya = None
@@ -260,9 +329,13 @@ def panel_status() -> None:
 
     n_sudah = ronde_ini["voter"].nunique() if not ronde_ini.empty else 0
     st.caption(f"{n_sudah} dari {len(VOTERS)} anggota sudah vote di ronde ini.")
+    if MAJU_JIKA_LENGKAP:
+        st.caption(f"⏱️ Sisa ±{max(0, int(sisa))} detik. Ronde langsung berganti jika semua "
+                   f"{len(VOTERS)} anggota sudah vote (paling cepat {MIN_S:g} detik).")
 
 
-jam_hitung_mundur(INTERVAL_S)
+if not MAJU_JIKA_LENGKAP:
+    jam_hitung_mundur(INTERVAL_S)  # mode dinamis: sisa waktu ditampilkan di panel_status
 panel_status()
 
 belum_pilih_nama = not st.session_state.get("voter")
