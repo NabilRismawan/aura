@@ -13,6 +13,12 @@ secrets.h
 !*.example
 !**/*.example
 
+# Foto dataset kamera M7: berisi wajah orang, JANGAN di-commit ke repo publik
+data/images/
+
+# Dataset publik pihak ketiga (mis. ASHRAE DB II): lisensi belum jelas, unduh sendiri, jangan di-commit
+data/external/
+
 # Python & Virtual Environment
 __pycache__/
 *.py[cod]
