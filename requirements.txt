@@ -9,8 +9,8 @@ pyserial>=3.5
 streamlit>=1.50
 
 # M3: notebook cleaning, EDA, split per sesi, baseline scikit-learn
-# (joblib ikut terpasang bersama scikit-learn)
-scikit-learn>=1.6
+# (dikunci <1.10 agar kompatibel dengan artefak pickle models/comfort_rf.joblib)
+scikit-learn>=1.9,<1.10
 matplotlib>=3.9
 jupyterlab>=4.2
 

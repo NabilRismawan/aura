@@ -62,7 +62,7 @@ aura/
 ├── notebooks/             # M3: cleaning, EDA, split per sesi, ML vs aturan if-else
 ├── models/                # Artefak model terlatih (comfort_rf.joblib untuk mode simulasi)
 ├── dashboard/             # Aplikasi Streamlit: vote M2, lalu dashboard real-time MQTT + Mode Simulasi + AI
-└── docs/                  # Dokumentasi wiring, pengujian, dan bahan laporan
+└── docs/                  # Dokumentasi wiring, pengujian, bahan laporan (M10), dan script video demo (M11)
     └── figures/           # Confusion matrix, grafik EDA, foto wiring, screenshot dashboard
 ```
 
@@ -157,7 +157,9 @@ Firmware ini sudah lolos uji compile (core esp32 3.3.13) dengan library Edge Imp
 
 Hasil cek dashboard dengan data uji perangkat (2026-12-11) ada di [`docs/m5_uji_firmware.md`](docs/m5_uji_firmware.md#cek-dashboard-m6-dengan-data-uji-ini-2026-12-11).
 
-Isi dashboard: status device/broker, kartu suhu-kelembapan-kelas-okupansi-kipas-`inference_ms`, grafik suhu & kelembapan bertanda kelas, timeline kelas, menit kipas sengaja tidak dinyalakan (`PANAS` + `KOSONG`), tabel 20 data terakhir, dan unduh log CSV. Mode bisa diganti dari sidebar. Mode simulasi diberi label besar **MODE SIMULASI**, dan okupansinya juga disimulasikan (15 langkah ada orang, 8 langkah kosong).
+Isi dashboard: status device/broker, kartu suhu-kelembapan-kelas-okupansi-kipas-`inference_ms`, grafik suhu & kelembapan bertanda kelas, timeline kelas, menit kipas sengaja tidak dinyalakan (`PANAS` + `KOSONG`), tabel 20 data terakhir, unduh log CSV, serta **Asisten AI (M9, opsional)** di bagian bawah halaman. Mode bisa diganti dari sidebar. Mode simulasi diberi label besar **MODE SIMULASI**, dan okupansinya juga disimulasikan (15 langkah ada orang, 8 langkah kosong).
+
+**Asisten AI Dashboard (M9, opsional):** aktif otomatis jika `api_key` diisi pada bagian `[llm]` di `dashboard/.streamlit/secrets.toml` (mendukung `provider = "gemini"`, `"groq"`, atau `"openai"`, atau input API key sementara per sesi di sidebar). Asisten menerima ringkasan telemetry nyata dari dashboard (bacaan terbaru, tren suhu/RH, distribusi kelas, dan menit penghematan kipas) untuk menjawab pertanyaan pengguna tanpa mengarang angka. Keputusan LED & relay kipas tetap dijalankan 100 % oleh model Edge Impulse di ESP32 secara *offline-first*.
 
 Opsi setelah `--`: `--mode mqtt|simulasi`, `--config <secrets.toml>`, `--dataset <csv>`, `--model <joblib>`, `--refresh <detik>`.
 
