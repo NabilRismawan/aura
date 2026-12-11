@@ -5,7 +5,18 @@
 # M2: logger Serial, aplikasi vote, script penggabung
 pandas>=2.2
 pyserial>=3.5
-streamlit>=1.40
+# M6 memakai width="stretch" dan st.fragment(run_every), jadi butuh Streamlit yang cukup baru
+streamlit>=1.50
 
-# Paket untuk M3 dan seterusnya (scikit-learn, matplotlib, joblib, paho-mqtt)
-# ditambahkan di milestone masing-masing.
+# M3: notebook cleaning, EDA, split per sesi, baseline scikit-learn
+# (joblib ikut terpasang bersama scikit-learn)
+scikit-learn>=1.6
+matplotlib>=3.9
+jupyterlab>=4.2
+
+# M6: dashboard real-time (klien MQTT + grafik)
+paho-mqtt>=2.0
+altair>=5.0
+
+# M4: unggah train.csv/test.csv ke Edge Impulse (tools/upload_edge_impulse.py)
+edgeimpulse>=1.0
