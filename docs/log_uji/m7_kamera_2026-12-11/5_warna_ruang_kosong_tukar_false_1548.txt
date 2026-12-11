@@ -1,0 +1,31 @@
+15:48:40 [perekam] reset lewat EN
+15:48:40 ets Jul 29 2019 12:21:46
+15:48:40 
+15:48:40 rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+15:48:40 configsip: 0, SPIWP:0xee
+15:48:40 clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+15:48:40 mode:DIO, clock div:1
+15:48:40 load:0x3fff0030,len:5084
+15:48:40 ho 0 tail 12 room 4
+15:48:40 load:0x40078000,len:16716
+15:48:40 load:0x40080400,len:3452
+15:48:40 entry 0x4008059c
+15:48:41 E (898) esp_core_�f~�p_flash: Core dump data check failed:
+15:48:41 Calculated checksum='8fa1a5ae'
+15:48:41 Image checksum='ffffffff'
+15:48:41 �
+15:48:41 # AURA M7 cam_occupancy: inferensi okupansi -> OCC ke ESP32 utama (GPIO13)
+15:48:41 # Model: input 96x96, 2 label, mode resize 1
+15:48:41 # Kamera OK: 320x240 JPEG q12, AE +1, gain maks 8x, putar 180: ya
+15:48:48 # [1] ADA_ORANG 0.30 KOSONG 0.70 -> - | dsp 16 ms, nn 5642 ms
+15:48:54 # [2] ADA_ORANG 0.38 KOSONG 0.62 -> - | dsp 16 ms, nn 5642 ms
+15:48:55 [perekam] kirim W
+15:49:00 # [3] ADA_ORANG 0.25 KOSONG 0.75 -> KOSONG | dsp 16 ms, nn 5642 ms
+15:49:00 OCC,KOSONG,0.75
+15:49:00 # WARNA tengah: R 139 G 139 B 134 (TUKAR_BGR=false)
+15:49:02 [perekam] kirim W
+15:49:06 # [4] ADA_ORANG 0.15 KOSONG 0.85 -> KOSONG | dsp 16 ms, nn 5642 ms
+15:49:06 OCC,KOSONG,0.85
+15:49:06 # WARNA tengah: R 140 G 140 B 136 (TUKAR_BGR=false)
+15:49:12 # [5] ADA_ORANG 0.15 KOSONG 0.85 -> KOSONG | dsp 16 ms, nn 5642 ms
+15:49:12 OCC,KOSONG,0.85

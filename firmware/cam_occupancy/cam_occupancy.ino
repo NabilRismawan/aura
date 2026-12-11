@@ -17,6 +17,11 @@
 
   Serial USB (115200) hanya untuk memantau. Perintah dari Serial Monitor:
     W -> rata-rata warna R/G/B di tengah gambar, untuk mengecek urutan kanal (TUKAR_BGR)
+
+  build_opt.h (di folder ini, dibaca otomatis oleh core ESP32 saat compile, juga dari Arduino IDE):
+    -DEI_MAX_OVERFLOW_BUFFER_COUNT=64. Model float32 ini butuh ±50 buffer tambahan per inferensi,
+    sedangkan bawaan library hanya 10, sehingga muncul "ERR: Failed to allocate persistent buffer"
+    berulang (uji 2026-12-11). Mengubah build_opt.h membuat seluruh library di-compile ulang (±30 menit).
 */
 
 // Nama header = nama proyek Edge Impulse + "_inferencing.h". Ganti jika nama proyeknya lain.
@@ -63,9 +68,11 @@ const int           AE_LEVEL      = 1;
 const gainceiling_t GAIN_MAKS     = GAINCEILING_8X;
 const bool          PUTAR_180     = true;
 
-// fmt2rgb888 (esp32-camera) menulis piksel dengan urutan B,G,R. Contoh resmi Edge Impulse untuk
-// ESP32-CAM juga menukar urutan ini. Cek dengan perintah W dan benda merah (docs/m7_inferensi_kamera.md).
-const bool TUKAR_BGR = true;
+// Urutan kanal hasil fmt2rgb888_bounded. Contoh resmi Edge Impulse menukar B,G,R -> R,G,B (esp32-camera
+// issue #379), tapi di core esp32 3.3.13 keluarannya sudah R,G,B. Bukti (uji 2026-12-11, perintah W di
+// ruangan kosong): dengan tukar, tengah gambar R 135 G 144 B 141 (biru > merah); di 5 sesi foto dataset
+// yang didekode di laptop, biru selalu paling rendah (B - R = -4 s.d. -10). Tanpa tukar: R 141, B 135, cocok.
+const bool TUKAR_BGR = false;
 
 // UART ke ESP32 utama (format dan baud sama dengan penerima di esp32_comfort)
 const int      PIN_UART_TX = 13;
@@ -87,9 +94,13 @@ const uint32_t JEDA_COBA_ULANG_MS = 5000;  // jika kamera gagal init, coba lagi 
 HardwareSerial UartUtama(1);
 
 const size_t UKURAN_RGB   = (size_t)LEBAR_FOTO * TINGGI_FOTO * 3;
-const size_t UKURAN_MODEL = (size_t)EI_CLASSIFIER_INPUT_WIDTH * EI_CLASSIFIER_INPUT_HEIGHT * 3;
+// Mode "fit shortest" milik Edge Impulse memotong frame dulu (320x240 -> 240x240) KE bufModel, baru
+// memperkecilnya ke 96x96 di tempat. Jadi bufModel harus muat hasil potongan, bukan hanya 96x96x3.
+// Dibuat seukuran frame penuh supaya aman untuk semua mode resize. (Bug 2026-12-11: buffer 96x96x3
+// meluap ±145 KB dan merusak heap, ESP32-CAM crash "block_trim_free" di run_classifier pertama.)
+const size_t UKURAN_MODEL = UKURAN_RGB;
 uint8_t *bufRgb = nullptr;    // frame penuh hasil decode JPEG (PSRAM)
-uint8_t *bufModel = nullptr;  // gambar seukuran input model
+uint8_t *bufModel = nullptr;  // hasil potong + resize; 96x96x3 pertama berisi input model
 
 bool kameraOk = false, labelOk = false;
 uint32_t waktuCobaKamera = 0, waktuInferensi = 0, nomor = 0;

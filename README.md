@@ -124,6 +124,8 @@ Copy-Item .env.example .env                                          # isi EI_AP
 
 Nama proyek harus **`AURA`** supaya header library-nya `AURA_inferencing.h`. Desain impulse, pelatihan, dan deployment ada di [`docs/m4_edge_impulse.md`](docs/m4_edge_impulse.md).
 
+Uji *static buffer*: sketch [`firmware/m4_static_buffer`](firmware/m4_static_buffer/m4_static_buffer.ino) menjalankan ke-173 baris set Test di ESP32. Hasilnya sama dengan Studio (173/173 kelas, selisih skor ≤ 0,00001).
+
 ## Firmware Inferensi (M5)
 
 [`firmware/esp32_comfort/esp32_comfort.ino`](firmware/esp32_comfort/esp32_comfort.ino) menjalankan model Edge Impulse **di ESP32** tiap 2 detik: DHT11 → `run_classifier` → smoothing → LED + relay kipas → telemetry (Serial + MQTT).
@@ -178,9 +180,17 @@ Foto disimpan di `data/images/<LABEL>/` dengan nama diawali label (Edge Impulse:
 
 ## Model Okupansi di ESP32-CAM (M7, bagian 2)
 
-Firmware [`firmware/cam_occupancy`](firmware/cam_occupancy/cam_occupancy.ino) menjalankan model okupansi Edge Impulse langsung di ESP32-CAM (pengaturan kamera sama persis dengan `cam_capture`), lalu mengirim satu baris `OCC,<label>,<confidence>` per detik lewat `GPIO13` ke `GPIO16` ESP32 utama. Label sudah distabilkan di ESP32-CAM: `ADA_ORANG` setelah 2 frame yakin, `KOSONG` setelah 3 frame yakin dan 15 detik tanpa orang. Sebelum ada keputusan pertama tidak ada baris yang dikirim, jadi ESP32 utama tetap memakai PIR.
+Firmware [`firmware/cam_occupancy`](firmware/cam_occupancy/cam_occupancy.ino) menjalankan model okupansi Edge Impulse langsung di ESP32-CAM (pengaturan kamera sama persis dengan `cam_capture`), lalu mengirim satu baris `OCC,<label>,<confidence>` per hasil inferensi (±6 detik) lewat `GPIO13` ke `GPIO16` ESP32 utama. Label sudah distabilkan di ESP32-CAM: `ADA_ORANG` setelah 2 frame yakin, `KOSONG` setelah 3 frame yakin dan 15 detik tanpa orang. Sebelum ada keputusan pertama tidak ada baris yang dikirim, jadi ESP32 utama tetap memakai PIR.
 
-Pengaturan proyek Edge Impulse (`AURA_OKUPANSI`, terpisah dari model kenyamanan), wiring, cek urutan warna (perintah `W`), dan langkah uji ada di [`docs/m7_inferensi_kamera.md`](docs/m7_inferensi_kamera.md). Model v2 (MobileNetV1 0.25, grayscale 96×96, float32) mencapai akurasi 97,5 % pada sesi Testing `cam05_siang` (lampu mati, tidak ikut dilatih). Model belum dicoba di ESP32-CAM.
+Pengaturan proyek Edge Impulse (`AURA_OKUPANSI`, terpisah dari model kenyamanan), wiring, cek urutan warna (perintah `W`), dan langkah uji ada di [`docs/m7_inferensi_kamera.md`](docs/m7_inferensi_kamera.md). Model v2 (MobileNetV1 0.25, grayscale 96×96, float32) mencapai akurasi 97,5 % pada sesi Testing `cam05_siang` (lampu mati, tidak ikut dilatih). Di ESP32-CAM satu inferensi ±5,6 detik. Sketch ini butuh file [`build_opt.h`](firmware/cam_occupancy/build_opt.h) di foldernya (batas buffer library dinaikkan). Hasil uji meja dan keterbatasannya ada di bagian 4 dokumen M7.
+
+---
+
+## Uji Integrasi (M8) dan Bahan Laporan (M10)
+
+- Rencana uji integrasi, log hasil, cara mengambil bukti, dan daftar bug (bahan *Kendala & Solusi*): [`docs/m8_rencana_uji.md`](docs/m8_rencana_uji.md).
+- Bahan laporan `.docx` per bagian (14 bagian), lengkap dengan sumber angka dan daftar bahan yang masih **[PERLU DATA]**: [`docs/m10_bahan_laporan.md`](docs/m10_bahan_laporan.md).
+- Log Serial hasil uji: [`docs/log_uji/`](docs/log_uji/).
 
 ---
 
