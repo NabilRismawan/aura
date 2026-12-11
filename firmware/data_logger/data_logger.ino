@@ -20,6 +20,7 @@
 
 #include <Arduino.h>
 #include <DHT.h>
+#include <driver/gpio.h>  // gpio_set_level: tulis level relay sebelum pinMode
 
 // ==================== KONFIGURASI RELAY (sama dengan M1) ====================
 const bool RELAY_ACTIVE_LOW = true;  // Terkonfirmasi active-LOW saat uji M1
@@ -63,9 +64,12 @@ void kedipkan(uint8_t pin) {
 }
 
 void setup() {
-  // Relay OFF sebelum pinMode agar kipas tidak menyala sesaat saat boot
-  digitalWrite(PIN_RELAY, LEVEL_RELAY_OFF);
+  // Relay OFF sejak awal. Di core ESP32 3.x, digitalWrite sebelum pinMode diabaikan
+  // (pin keluar LOW = relay ON), jadi level OFF ditulis langsung ke register output
+  // lewat gpio_set_level, lalu pinMode, lalu digitalWrite lagi sebagai pengaman.
+  gpio_set_level((gpio_num_t)PIN_RELAY, LEVEL_RELAY_OFF);
   pinMode(PIN_RELAY, OUTPUT);
+  digitalWrite(PIN_RELAY, LEVEL_RELAY_OFF);
 
   pinMode(PIN_LED_HIJAU, OUTPUT);
   pinMode(PIN_LED_KUNING, OUTPUT);

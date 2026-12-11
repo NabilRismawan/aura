@@ -7,7 +7,13 @@ Untuk setiap ronde vote:
   - fitur  = rata-rata suhu & kelembapan dari pembacaan sensor OK dalam +-60 detik di sekitar waktu ronde.
 
 Hasil: data/labeled/dataset.csv dengan kolom
-       session_id, timestamp, temperature, humidity, n_votes, label
+       session_id, temperature, humidity, n_votes, label
+Timestamp tidak ikut ditulis (waktu bukan fitur model). Urutan baris tetap kronologis per sesi,
+dan waktu tiap ronde tetap ada di rounds_detail.csv serta file mentah data/raw untuk audit.
+
+Opsi --maks-lonjakan C (kontrol kualitas): ronde dibuang jika di jendela sensornya ada bacaan
+yang berubah lebih dari C derajat per 10 detik dari bacaan sebelumnya (udara ruangan tidak
+berubah secepat itu). Nilai sensor tidak diubah; hanya rondenya yang tidak dipakai.
 
 Opsi --per-bacaan (jika waktu terbatas): setiap pembacaan sensor dalam +-60 detik ronde
 menjadi baris sendiri dengan label ronde itu. Split train/test di M3 tetap WAJIB per sesi.
@@ -15,6 +21,7 @@ menjadi baris sendiri dengan label ronde itu. Split train/test di M3 tetap WAJIB
 Contoh (dari folder repo):
     .\\.venv\\Scripts\\python.exe tools\\merge_votes.py
     .\\.venv\\Scripts\\python.exe tools\\merge_votes.py --per-bacaan
+    .\\.venv\\Scripts\\python.exe tools\\merge_votes.py --window-s 15 --maks-lonjakan 0.5
 """
 
 import argparse
@@ -26,6 +33,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 LABEL_VALID = ["NYAMAN", "PANAS", "LEMBAP"]
 KOLOM_DATASET = ["session_id", "timestamp", "temperature", "humidity", "n_votes", "label"]
+KOLOM_FILE = [k for k in KOLOM_DATASET if k != "timestamp"]  # kolom yang ditulis ke dataset.csv
 KOLOM_RONDE = ["session_id", "round_id", "waktu_ronde", "n_votes", "label", "status", "rincian"]
 FORMAT_WAKTU = "%Y-%m-%d %H:%M:%S"
 
@@ -76,10 +84,20 @@ def hitung_label_ronde(votes: pd.DataFrame, min_votes: int = 2) -> pd.DataFrame:
     return pd.DataFrame(baris, columns=KOLOM_RONDE)
 
 
+def tandai_lonjakan(s: pd.DataFrame, maks_lonjakan: float) -> pd.Series:
+    """True untuk bacaan yang suhunya berubah > maks_lonjakan C per 10 detik dari bacaan OK sebelumnya (per sesi)."""
+    s = s.sort_values(["session_id", "timestamp"])
+    dT = s.groupby("session_id")["temperature"].diff().abs()
+    dt = s.groupby("session_id")["timestamp"].diff().dt.total_seconds().clip(lower=10)
+    return ((dT * 10 / dt) > maks_lonjakan).reindex(s.index).fillna(False)
+
+
 def gabungkan(ronde: pd.DataFrame, sensor: pd.DataFrame, window_s: int = 60,
-              min_bacaan: int = 3, per_bacaan: bool = False) -> tuple[pd.DataFrame, pd.DataFrame]:
+              min_bacaan: int = 3, per_bacaan: bool = False,
+              maks_lonjakan: float | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Pasangkan setiap ronde berstatus ok dengan data sensor di sekitarnya.
 
+    maks_lonjakan: jika diisi, ronde yang jendelanya memuat bacaan melonjak diberi status sensor_lonjak.
     Mengembalikan (dataset, ronde_dengan_status_akhir)."""
     ronde = ronde.copy()
     s = sensor.copy()
@@ -87,6 +105,7 @@ def gabungkan(ronde: pd.DataFrame, sensor: pd.DataFrame, window_s: int = 60,
         s = s[s["sensor_ok"].astype(str).str.lower().isin(["true", "1"])]
         s = s.dropna(subset=["temperature", "humidity"])
         s["timestamp"] = pd.to_datetime(s["timestamp"])
+        s["lonjak"] = tandai_lonjakan(s, maks_lonjakan) if maks_lonjakan else False
 
     hasil = []
     jendela = pd.Timedelta(seconds=window_s)
@@ -97,6 +116,9 @@ def gabungkan(ronde: pd.DataFrame, sensor: pd.DataFrame, window_s: int = 60,
             if not s.empty else s
         if len(cocok) < min_bacaan:
             ronde.at[i, "status"] = "sensor_kurang"
+            continue
+        if cocok["lonjak"].any():
+            ronde.at[i, "status"] = "sensor_lonjak"
             continue
         if per_bacaan:
             for _, b in cocok.iterrows():
@@ -129,6 +151,7 @@ def cetak_ringkasan(dataset: pd.DataFrame, ronde: pd.DataFrame, target: int) -> 
             "seri": "dibuang (suara seri)",
             "vote_kurang": "dibuang (vote kurang dari batas minimum)",
             "sensor_kurang": "dibuang (data sensor di sekitar ronde kurang)",
+            "sensor_lonjak": "dibuang (suhu melonjak di sekitar ronde, lihat --maks-lonjakan)",
         }.get(status, status)
         print(f"  {status:14s} {n:4d}  {keterangan}")
 
@@ -163,6 +186,8 @@ def main() -> int:
     parser.add_argument("--min-votes", type=int, default=2, help="Minimal vote agar ronde dipakai")
     parser.add_argument("--min-bacaan", type=int, default=3, help="Minimal pembacaan sensor OK di jendela ronde")
     parser.add_argument("--per-bacaan", action="store_true", help="Satu baris per pembacaan sensor (opsi waktu terbatas)")
+    parser.add_argument("--maks-lonjakan", type=float, default=None,
+                        help="Buang ronde jika ada bacaan berubah > C derajat per 10 detik (mis. 0.5)")
     parser.add_argument("--target", type=int, default=250, help="Target jumlah baris untuk ringkasan")
     args = parser.parse_args()
 
@@ -181,11 +206,12 @@ def main() -> int:
         print(f"PERINGATAN: sesi berikut punya vote tetapi tidak punya data sensor: {', '.join(sesi_tanpa_sensor)}")
 
     ronde = hitung_label_ronde(votes, args.min_votes)
-    dataset, ronde = gabungkan(ronde, sensor, args.window_s, args.min_bacaan, args.per_bacaan)
+    dataset, ronde = gabungkan(ronde, sensor, args.window_s, args.min_bacaan, args.per_bacaan,
+                               args.maks_lonjakan)
 
     out = Path(args.out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    dataset.to_csv(out, index=False)
+    dataset[KOLOM_FILE].to_csv(out, index=False)
     # Detail ronde disimpan untuk audit dan bahan laporan
     path_ronde = out.with_name("rounds_detail.csv")
     ronde_simpan = ronde.copy()
@@ -193,7 +219,8 @@ def main() -> int:
     ronde_simpan.to_csv(path_ronde, index=False)
 
     mode = "per-bacaan" if args.per_bacaan else "rata-rata per ronde"
-    print(f"Mode: {mode} | jendela +-{args.window_s} s | min vote {args.min_votes}")
+    lonjakan = f" | buang lonjakan > {args.maks_lonjakan:g} C/10 s" if args.maks_lonjakan else ""
+    print(f"Mode: {mode} | jendela +-{args.window_s} s | min vote {args.min_votes}{lonjakan}")
     print(f"Dataset disimpan ke {out}")
     print(f"Detail ronde disimpan ke {path_ronde}")
     cetak_ringkasan(dataset, ronde, args.target)

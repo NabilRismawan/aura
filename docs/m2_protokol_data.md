@@ -63,7 +63,7 @@ Semua perintah dijalankan di PowerShell dari folder repo (`cd C:\Users\USER\Docu
 4. **Anggota membuka alamat di HP.** Alamatnya tampil di sidebar aplikasi dan di terminal sebagai `Network URL`, misalnya `http://192.168.x.x:8501`. Setiap anggota memilih namanya.
 5. **Tunggu ±10 menit** setelah sensor diletakkan agar pembacaan stabil, baru mulai vote.
 6. **Vote tiap ronde.** Ronde berganti tiap 3 menit. Aplikasi menampilkan hitung mundur dan pengingat jika kamu belum vote. Satu orang dihitung sekali per ronde; jika vote diganti, vote terakhir yang berlaku.
-7. **Isi `data/sesi_log.csv`**: tanggal, jam, cuaca, pintu/jendela, kipas ruangan, jumlah orang, voter yang hadir, dan catatan.
+7. **Isi `data/sesi_log.csv`**: tanggal, jam, lokasi, cuaca, pintu/jendela, kipas ruangan, jumlah orang, voter yang hadir, dan catatan. Kolom yang tidak diketahui diisi `tidak dicatat`, jangan ditebak.
 8. **Akhiri sesi** dengan `Ctrl+C` di kedua terminal.
 9. **Gabungkan dan cek distribusi:**
    ```powershell
@@ -106,11 +106,23 @@ Dengan ronde 3 menit, satu sesi 60 menit menghasilkan 20 ronde. Misalkan sekitar
 
 Untuk menambah ronde, interval bisa dipercepat menjadi 2 menit (`-- --session ... --interval-menit 2`). Jika memakai mode per-bacaan dengan interval 2 menit, gabungkan dengan `--window-s 45` agar jendela antarronde tidak tumpang tindih.
 
+**Mode khusus waktu mepet (dipakai mulai sesi `S02`, 2026-12-10):** `-- --session S02 --interval-menit 0.5 --maju-jika-lengkap`. Ronde paling lama 30 detik, tetapi langsung berganti begitu semua nama di `voters.txt` sudah vote (paling cepat 10 detik, sama dengan jeda baca sensor). Gabungkan dengan `merge_votes.py --window-s 15 --maks-lonjakan 0.5`. Opsi `--maks-lonjakan` membuang ronde yang jendela sensornya memuat bacaan berubah lebih dari 0,5 °C per 10 detik (udara ruangan tidak berubah secepat itu). Nilai sensor tidak diubah, rondenya saja yang tidak dipakai, dan statusnya `sensor_lonjak` di `rounds_detail.csv`. `tools/pantau_data.py` memakai filter yang sama secara bawaan. `dataset.csv` ditulis **tanpa timestamp** (kolom `session_id, temperature, humidity, n_votes, label`), karena waktu bukan fitur model. Waktu tiap ronde tetap ada di `rounds_detail.csv` dan `data/raw/` untuk audit. Karena ronde bisa lebih pendek dari jendela ±15 detik, ronde yang berdekatan bisa memakai sebagian bacaan sensor yang sama. Baris-barisnya jadi sangat mirip, jadi split per sesi wajib dan mode ini **harus disebut di laporan**. Sistem akhir dan sesi normal tetap memakai ronde berbasis jam (tanpa opsi ini).
+
+### Jika waktu habis dan data masih kurang
+
+Urutan yang jujur, dari yang paling baik:
+1. **Tambah sesi asli** untuk kelas yang paling sedikit, walau hanya 30–45 menit.
+2. **Gabungkan dengan `--per-bacaan`** (dan `--window-s 45` untuk ronde 2 menit), supaya tiap bacaan sensor dalam jendela vote menjadi satu baris.
+3. **Augmentasi data train** di notebook M3 (`AUGMENTASI = True`, bagian 4b). Baris train asli disalin dengan geseran kecil (±0,5 °C, ±2 %RH), dan labelnya tetap dari vote asli. Test set tidak disentuh. Notebook hanya memakai augmentasi jika skor cross-validation naik, lalu otomatis menuliskannya di `docs/m3_ringkasan_metrik.md`.
+
+Yang **tidak boleh**: membuat baris atau label karangan lalu menyebutnya data hasil vote, atau menghitung baris augmentasi untuk syarat minimal 150 baris. Augmentasi juga ikut memperbanyak vote yang tidak konsisten, jadi tidak bisa menggantikan sesi baru.
+
 ---
 
 ## Memantau distribusi kelas selama pengambilan data
 
 - **Di aplikasi vote:** buka panel **📊 Pantau distribusi kelas** di bagian bawah halaman. Panel ini menampilkan jumlah ronde valid per kelas untuk semua sesi, serta tabel sesi × kelas.
+- **Selama sesi, di laptop:** `.\.venv\Scripts\python.exe tools\pantau_data.py --sesi <ID_sesi>`. Tracker ini menghitung baris yang lolos aturan `merge_votes.py` (min 2 vote, tidak seri, min 3 bacaan sensor) per kelas dibanding target 50 per kelas dan 150 total, diperbarui tiap 15 detik. Tracker hanya membaca data dan tidak menulis `dataset.csv`. Untuk ronde 30 detik, gabungkan dengan `merge_votes.py --window-s 15` (jendela bawaan tracker).
 - **Setelah tiap sesi:** jalankan `merge_votes.py`. Lihat bagian *Baris per sesi x kelas* dan *Checklist M2*.
 - Jika satu kelas tertinggal (biasanya LEMBAP), jadwalkan sesi berikutnya pada kondisi yang mendukung kelas itu, misalnya setelah hujan atau ruangan ramai dengan pintu tertutup.
 
